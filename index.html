@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f5bff%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27%3EV%3C/text%3E%3C/svg%3E"><meta name="description" content="Vikaa Core: website, shop management software, medical store software, SEO aur branding. Rs 2,999 se shuru. Live demos dekhein."><meta name="theme-color" content="#0a1020">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Vikaa Core | Software Demo Gallery</title><style>:root{--ink:#0a1020;--blue:#2f5bff;--blue2:#1f43d6;--cy:#22d3ee;--tx:#0f172a;--mu:#5a6785;--ln:#e3e8f2;--bg:#f4f6fb;--ok:#0f9d6b;--bad:#d92d4b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid rgba(47,91,255,.45);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100% - 1160px)/2));background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand em{font-style:normal;color:var(--blue)}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cy));color:#fff;display:grid;place-items:center;font-weight:800}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.muted{color:var(--mu);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:10px;border:1px solid transparent;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue2)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#1c2748}
+.btn-light{background:#fff;color:var(--tx);border-color:var(--ln)}.btn-light:hover{border-color:#c5cee0}
+.btn-ghost{background:transparent;color:var(--mu)}.btn-ghost:hover{color:var(--tx)}
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 90%);mask-image:linear-gradient(#000,transparent 90%)}
+.hero-in{position:relative;max-width:1160px;margin:0 auto;padding:52px 16px 84px;display:grid;gap:40px}
+@media(min-width:900px){.hero-in{grid-template-columns:1.1fr .9fr;align-items:center;padding:88px 16px 116px}}
+.hero h1{margin:0 0 16px;font-size:clamp(34px,7.5vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+.hero h1 span{color:#8fb0ff}
+.hero p{margin:0 0 28px;color:#b6c2e0;max-width:520px;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.win{background:#fff;border-radius:16px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);color:var(--tx);max-width:460px;width:100%}
+.win-top{display:flex;gap:6px;margin-bottom:14px}.win-top i{width:10px;height:10px;border-radius:50%;background:#dfe5f2}
+.win-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.win-kpis div{padding:10px 12px;border-radius:10px;background:#f1f4fb;font-size:12px;color:var(--mu)}
+.win-kpis b{display:block;font-size:17px;color:var(--tx);letter-spacing:-.02em}
+.win-chart{height:120px;display:flex;align-items:flex-end;gap:8px}
+.win-chart i{flex:1;height:var(--h);background:linear-gradient(var(--blue),#8fb0ff);border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleY(.05)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* steps */
+.steps{max-width:1160px;margin:-44px auto 0;padding:0 16px;position:relative;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.step b{display:block;margin-bottom:2px}.step span{color:var(--mu);font-size:14px}
+/* gallery */
+.section{padding:56px 0 24px}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+h2{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.025em;line-height:1.15}
+.section-head p{margin:0;color:var(--mu)}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--ln);border-radius:10px;background:#fff;color:var(--tx)}
+.search-wrap{width:min(100%,320px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 15px;border-radius:999px;border:1px solid var(--ln);background:#fff;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;color:var(--mu)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.profile-strip{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--blue);border-radius:14px;padding:16px;margin-bottom:22px}
+.profile-strip b{display:block}.profile-strip span{color:var(--mu);font-size:14px}
+.profile-mobile{display:flex;gap:8px;flex:1;min-width:250px;max-width:440px}
+.software-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.software-card{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.software-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.1)}
+.card-image{aspect-ratio:16/10;background:linear-gradient(135deg,#e9eefc,#f6f8ff);position:relative;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb-placeholder{height:100%;display:grid;place-items:center}
+.thumb-placeholder span{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cy));color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+.featured-tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card-content{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-category{color:var(--blue);font-size:13px;font-weight:600}
+.card-content h3{margin:0;font-size:19px;letter-spacing:-.015em}
+.card-content p{margin:0 0 10px;color:var(--mu);font-size:14.5px;flex:1}
+.demo-btn{width:100%}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--mu);padding:48px 16px;background:#fff;border:1px dashed #cbd5ea;border-radius:14px}
+.cta{max-width:1160px;margin:56px auto 0;padding:0 16px}
+.cta-in{background:var(--ink);color:#fff;border-radius:20px;padding:32px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta-in h2{color:#fff;margin:0 0 6px;font-size:clamp(22px,4vw,30px)}.cta-in p{margin:0;color:#b6c2e0}
+footer{max-width:1160px;margin:0 auto;padding:36px 16px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--mu);font-size:14px}
+footer a{text-decoration:none}footer a:hover{color:var(--tx)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:50;transition:.25s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* admin */
+.admin-main{max-width:1160px;margin:0 auto;padding:28px 16px 70px}
+.admin-heading h1{margin:0 0 4px;font-size:28px;letter-spacing:-.025em}.admin-heading p{margin:0;color:var(--mu)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px}
+.stat span{color:var(--mu);font-size:13px}.stat strong{display:block;font-size:30px;letter-spacing:-.02em;margin-top:4px}
+.stat strong.sm{font-size:16px;line-height:1.35;word-break:break-word;margin-top:8px}
+.admin-grid{display:grid;gap:16px;grid-template-columns:1.4fr 1fr;margin-bottom:16px;align-items:start}
+@media(max-width:900px){.admin-grid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:20px;margin-bottom:16px}
+.admin-grid .panel{margin:0}
+.panel h2{margin:0;font-size:18px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.panel-title p{margin:2px 0 0;color:var(--mu);font-size:13px}.panel-title input{width:min(100%,260px)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#26324f}label small{font-weight:400;color:var(--mu)}
+.check-row{display:flex;gap:20px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:8px;font-weight:500}.check input{width:auto}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.inline-form{display:flex;gap:8px;margin-bottom:12px}
+.category-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--ln)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th{text-align:left;color:var(--mu);font-size:12.5px;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #eef1f7;vertical-align:middle}
+.status{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.status.on{background:#e3f7ef;color:var(--ok)}.status.off{background:#eef1f7;color:var(--mu)}
+.table-actions{display:flex;gap:6px}
+.mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--ln);background:#fff;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.mini-btn.danger{color:var(--bad)}
+.notice{background:#fff7e6;border:1px solid #ffe0a3;color:#8a5a00;padding:16px;border-radius:12px;margin:20px 0}
+.build-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.build-item{background:#fff;border:1px solid var(--ln);border-left:3px solid var(--blue);border-radius:12px;padding:16px 18px}
+.build-item b{display:block;margin-bottom:4px}.build-item span{color:var(--mu);font-size:14.5px}
+.contact-grid{display:grid;gap:18px;grid-template-columns:1fr 1.4fr;align-items:start}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+.contact-info{background:var(--ink);color:#fff;border-radius:16px;padding:22px;display:grid;gap:18px}
+.contact-info span{display:block;color:#8fa0c8;font-size:13px}
+.contact-info a{color:#fff;font-size:18px;font-weight:600;text-decoration:none;word-break:break-all}
+.contact-form{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:20px;display:grid;gap:14px}
+.contact-form .btn{justify-self:start}
+.profile-mobile{flex-wrap:wrap;max-width:660px}.profile-mobile input{flex:1 1 150px;width:auto}
+.hero-in{padding:44px 16px 48px}
+@media(min-width:900px){.hero-in{grid-template-columns:1fr;padding:72px 16px}}
+.hero h1{max-width:760px}
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;min-width:58px;padding:0 15px;border-radius:999px;background:#1fa855;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 28px rgba(16,120,60,.45);transition:transform .2s,background .2s}
+.wa-float svg{width:30px;height:30px;flex:none}
+.wa-float span{display:none}
+@media(min-width:700px){.wa-float span{display:inline;padding-right:4px}}
+.wa-float:hover{transform:translateY(-2px);background:#188f47}
+.wa-float:before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #1fa855;animation:ring 2.6s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.3,1.5);opacity:0}}
+footer{padding-bottom:90px}
+
+/* v2 polish */
+.btn-google{background:#fff;color:var(--tx);border-color:var(--ln);box-shadow:0 1px 2px rgba(15,23,42,.08)}.btn-google:hover{border-color:#c5cee0;box-shadow:0 4px 12px rgba(15,23,42,.1)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,.15);outline:0}
+.hero{background:radial-gradient(900px 420px at 88% -10%,rgba(47,91,255,.55),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(34,211,238,.22),transparent 60%),var(--ink)}
+.hero-in{padding-bottom:96px}@media(min-width:900px){.hero-in{padding-bottom:124px}}
+.eyebrow{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(143,176,255,.14);border:1px solid rgba(143,176,255,.3);color:#cfdcff;font-size:13px;font-weight:600}
+.steps{counter-reset:s}.step{position:relative;padding-left:62px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cy));color:#fff;display:grid;place-items:center;font-weight:800}
+.authmsg{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;position:relative;max-width:1128px;margin:12px auto 0;padding:14px 44px 14px 16px;background:#fff1f3;border:1px solid #ffc9d2;border-radius:12px;color:#8a1030;font-size:14px;width:calc(100% - 32px)}
+.authmsg b{display:block}.authmsg span{display:block;word-break:break-word}.am-act{display:flex;gap:8px;flex-wrap:wrap}
+.am-x{position:absolute;right:8px;top:8px;border:0;background:transparent;font-size:24px;line-height:1;color:#8a1030;cursor:pointer;padding:4px 10px}
+.software-card:hover .demo-btn{background:var(--blue)}
+@media(max-width:560px){#user-label,#admin-user{display:none}.brand{font-size:16px}.logo{width:30px;height:30px}.bar{padding:10px 12px}.btn{padding:10px 13px}.section{padding-top:40px}.cta-in{padding:24px 20px}.hero-actions .btn{flex:1}.admin-main{padding-top:20px}.panel{padding:16px}}
+
+/* v3: poster design */
+.hero{background:var(--blue)}.hero:before{display:none}
+.hero h1 span{color:#ffc933}.hero p{color:#e6ecff}
+.hero .eyebrow{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;letter-spacing:.08em;font-size:12px}
+.hero .btn-primary{background:#ffc933;color:#0a1020}.hero .btn-primary:hover{background:#ffd75e}
+.pricebox{background:#ffc933;color:#0a1020;border-radius:20px;padding:26px 28px;max-width:420px;width:100%}
+.pricebox small{display:block;font-weight:700;font-size:16px}.pricebox b{display:block;font-size:clamp(46px,12vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:900;margin:4px 0}
+.pricebox span{font-weight:800;font-size:18px}
+.pkgs{max-width:1160px;margin:-52px auto 0;padding:0 16px;position:relative;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pkg{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pkg .num{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
+.pkg h3{margin:0;font-size:21px;line-height:1.2;font-weight:900}.pkg p{margin:0;color:#334155;font-size:14px}
+.pill{align-self:flex-start;background:#ffc933;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800}
+.pkg .price{margin-top:auto;font-size:42px;font-weight:900;letter-spacing:-.04em;color:var(--blue);line-height:1}.pkg .price small{font-size:16px;color:var(--tx);letter-spacing:0}.pkg .price-note{display:block;margin-top:7px;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:0}
+.svc-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.svc{background:#e8edff;border-radius:14px;padding:14px 16px}.svc b{display:block;font-size:17px;font-weight:900}.svc span{font-size:14px;color:#334155}
+.support{max-width:1128px;margin:26px auto 0;width:calc(100% - 32px);background:#ffc933;border-radius:16px;padding:16px 22px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+.support b{font-size:clamp(20px,4vw,26px);font-weight:900}.support span{font-weight:800}
+.foot{background:var(--ink);color:#fff;margin-top:40px;padding:28px max(16px,calc((100% - 1160px)/2));display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+.foot small{display:block;color:#ffc933;font-weight:700;letter-spacing:.06em;font-size:12px}.foot b{display:block;font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.1}
+.foot span{color:#c9d3ee;font-size:14px}.foot a{color:#9fb4e8;font-size:13px}
+.steps{margin-top:30px}
+
+.demo-disclaimer{max-width:1160px;margin:18px auto;padding:16px 18px;border:1px solid #f2c66d;border-left:5px solid #e49a18;border-radius:12px;background:#fff8e8;color:#553b12;display:grid;gap:5px;font-size:14px;line-height:1.55}.demo-disclaimer b{font-weight:800}.demo-disclaimer span{color:#684d25}
+</style></head>
+<body>
+<header class="bar"><a class="brand" href="#"><span class="logo">V</span><span>Vikaa <em>Core</em></span></a>
+<nav><span id="user-label" class="muted"></span><button id="login-btn" class="btn btn-google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button><button id="logout-btn" class="btn btn-ghost" hidden>Logout</button></nav></header>
+<div id="auth-msg" class="authmsg" role="alert" hidden></div>
+<main>
+<section class="hero"><div class="hero-in">
+<div><span class="eyebrow">SHOP • SCHOOL • CLINIC • BUSINESS</span><h1>Online + Offline <span>Business Solutions</span></h1>
+<p>Website, software aur digital marketing: shop, medical store, cosmetic shop, school aur clinic ke liye. 2 mahine customer support ke saath.</p>
+<div class="hero-actions"><a href="#gallery" class="btn btn-primary">Demos dekhein</a><a href="#contact" class="btn btn-light">Contact karein</a></div></div>
+<div class="pricebox"><small>Website &amp; Software</small><b>₹2,999/-</b><span>Starting price, only</span></div>
+</div></section>
+<section class="pkgs" id="packages">
+<div class="pkg"><div class="num">1</div><h3>Landing Page Website</h3><span class="pill">Hosting &amp; domain alag</span><p>Single page • Mobile friendly • Call &amp; WhatsApp button • Contact form</p><div class="price">₹2,999<small>/-</small></div><span class="price-note">Starting Price • शुरुआती कीमत</span></div>
+<div class="pkg"><div class="num">2</div><h3>Shop Management Software</h3><p>Billing • Stock record • Sales &amp; customer record • Easy dashboard</p><div class="price">₹3,999<small>/-</small></div><span class="price-note">Starting Price • शुरुआती कीमत</span></div>
+<div class="pkg"><div class="num">3</div><h3>Multipage Website</h3><span class="pill">Hosting &amp; domain alag</span><p>Home, About, Services, Contact • Gallery • Professional design</p><div class="price">₹7,999<small>/-</small></div><span class="price-note">Starting Price • शुरुआती कीमत</span></div>
+</section>
+<div class="demo-disclaimer" role="note"><b>💡 सभी दिखाई गई कीमतें केवल Starting Price हैं</b><span>ये शुरुआती कीमतें हैं, फाइनल कोटेशन नहीं। आपके प्रोजेक्ट की अंतिम कीमत आपकी जरूरतों, चुने गए फीचर्स, डिजाइन, कस्टमाइजेशन, यूजर/स्टाफ की संख्या, ऑनलाइन या ऑफलाइन सुविधा, डेटा माइग्रेशन, इंटीग्रेशन और अन्य आवश्यकताओं के अनुसार तय होगी। काम शुरू करने से पहले आपकी जरूरत समझकर आपको स्पष्ट quotation दिया जाएगा। बिना आपकी सहमति के कोई अतिरिक्त काम या शुल्क नहीं जोड़ा जाएगा।</span></div>
+<section class="section wrap" id="services"><div class="section-head"><div><h2>Aur Bhi Services</h2><p>Rate ke liye call ya WhatsApp karein.</p></div></div>
+<div class="svc-grid"><div class="svc"><b>Digital Marketing</b><span>SEO • Blog • Social Media</span></div><div class="svc"><b>Logo &amp; Branding</b><span>Logo • Visiting card • Poster</span></div><div class="svc"><b>Medical Store Software</b><span>Billing • Medicine stock • Expiry record</span></div><div class="svc"><b>Cosmetic / Garment / General Shop</b><span>Billing • Stock • Customer record</span></div><div class="svc"><b>Online + Offline Software</b><span>Internet ke saath aur bina, dono</span></div><div class="svc"><b>Custom Software / Mobile App</b><span>Aapki requirement ke hisab se</span></div></div></section>
+<div class="support"><b>2 Mahine Customer Support</b><span>Har package ke saath</span></div>
+<div class="steps"><div class="step"><b>Sign in with Google</b><span>Ek tap mein Gmail se login.</span></div><div class="step"><b>Save your details</b><span>Naam aur mobile number ek baar.</span></div><div class="step"><b>Open any demo</b><span>Live software khud chala kar dekhein.</span></div></div>
+<div class="demo-disclaimer" role="note"><b>⚠️ यह केवल DEMO / PREVIEW है</b><span>इसमें कुछ फीचर्स, डिजाइन, डेटा या सेटिंग्स सीमित अथवा उदाहरण के लिए हो सकते हैं। Demo में कोई कमी दिखने का मतलब यह नहीं है कि आपके फाइनल सॉफ्टवेयर में भी कमी होगी। आपका असली प्रोडक्ट आपकी जरूरत और तय की गई सुविधाओं के अनुसार अलग से तैयार, कॉन्फ़िगर और टेस्ट किया जाएगा। डिलीवरी के समय आपको पूरा <b>READY TO USE</b> प्रोडक्ट दिया जाएगा।</span></div>
+<section id="gallery" class="section wrap">
+<div class="section-head"><div><h2>Demos</h2><p>Sign in with Google and save your name and mobile number to open a demo.</p></div><div class="search-wrap"><input id="search" type="search" placeholder="Search software..." aria-label="Search software"></div></div>
+<div class="profile-strip" id="profile-strip" hidden><div><b id="welcome-name">Welcome</b><span>Your details</span></div><div class="profile-mobile"><input id="my-name" maxlength="120" placeholder="Your name" aria-label="Your name"><input id="my-mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><button id="save-mobile" class="btn btn-dark">Save</button></div></div>
+<div id="category-list" class="chips"><button class="chip active" data-category="all">All software</button></div>
+<div id="software-grid" class="software-grid"><div class="empty-state">Loading demos...</div></div>
+</section>
+<section class="section wrap" id="about"><div class="section-head"><div><h2>What we build</h2><p>Software for everyday business work.</p></div></div><div class="build-grid"><div class="build-item"><b>Medical Store</b><span>Billing, batch and expiry tracking, stock and supplier records.</span></div><div class="build-item"><b>Cosmetic Shop</b><span>Billing, product stock, offers and customer records.</span></div><div class="build-item"><b>Bakery</b><span>Orders, inventory, production and daily reports.</span></div><div class="build-item"><b>Cloth Shop</b><span>Size and colour stock, billing and customer dues.</span></div><div class="build-item"><b>School</b><span>Students, fees, attendance, ID cards and reports.</span></div><div class="build-item"><b>Clinic</b><span>Patient records, prescriptions, appointments and fees.</span></div><div class="build-item"><b>Hardware Store</b><span>Stock, billing, supplier and customer credit records.</span></div><div class="build-item"><b>Shoe Shop</b><span>Size-wise stock, billing and sales reports.</span></div><div class="build-item"><b>Mobile Shop</b><span>IMEI stock, billing, repair jobs and sales records.</span></div><div class="build-item"><b>Custom software</b><span>Software made to fit your own way of working.</span></div></div></section>
+<section id="contact" class="section wrap"><div class="section-head"><div><h2>Contact</h2><p>Message bhejein ya seedha call karein.</p></div></div>
+<div class="contact-grid">
+<div class="contact-info"><div><span>Phone</span><a id="ct-phone" href="#"></a></div><div><span>WhatsApp</span><a id="ct-wa" href="#" target="_blank" rel="noopener"></a></div><div><span>Email</span><a id="ct-mail" href="#"></a></div></div>
+<form id="contact-form" class="contact-form" novalidate>
+<label>Name<input id="c-name" maxlength="120" autocomplete="name"></label>
+<label>Mobile number<input id="c-mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label>
+<label>Google account<span id="c-email" class="muted">Not signed in</span></label>
+<label>Message<textarea id="c-message" rows="4" maxlength="1000"></textarea></label>
+<button class="btn btn-primary" id="c-send" type="submit">Sign in with Google to send</button></form>
+</div></section>
+</main>
+<footer class="foot"><div><small>DEMO DEKHNE KE LIYE CONTACT KAREIN</small><b>Call / WhatsApp 9193238838</b><span>Rishabh Sisodiya • Sadabad, Hathras (U.P.)</span></div><div><span>© <span id="year"></span> Vikaa Core</span> • <a href="admin.html">Admin</a></div></footer>
+<a id="wa-float" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5C9.1 3.5 3.5 8.9 3.5 15.6c0 2.4.7 4.6 1.9 6.5L4 28.5l6.6-1.7c1.7.9 3.5 1.4 5.4 1.4 6.9 0 12.5-5.4 12.5-12.1S22.900 3.500 16 3.500z" fill="#fff"/><path d="M12.200 10.300c.3-.7.700-.7 1-.7h.8c.2 0 .5.1.7.600l1 2.400c.1.300.1.500-.1.800l-.7.900c-.2.200-.2.400-.1.700.7 1.200 1.700 2.200 3 2.900.3.200.6.100.8-.1l.9-1.100c.2-.3.500-.3.800-.2l2.300 1.100c.3.200.5.300.5.600 0 .9-.5 1.900-1.500 2.400-.9.500-2.200.5-4.200-.4-2.400-1-4.300-2.900-5.600-5.200-.9-1.600-1.200-3-.6-4.100z" fill="#1fa855"/></svg><span>Chat with us</span></a>
+<div id="toast" class="toast" role="status"></div>
+<script type="module">
+// Firebase SDK: pehle naya version, na chale to purane versions try hote hain
+async function loadSDK() {
+  for (const v of ["13.4.0", "11.10.0", "10.14.1"]) {
+    try {
+      const b = "https://www.gstatic.com/firebasejs/" + v + "/";
+      const [a, au, fs] = await Promise.all([import(b + "firebase-app.js"), import(b + "firebase-auth.js"), import(b + "firebase-firestore.js")]);
+      return { ...a, ...au, ...fs };
+    } catch (e) { console.warn("Firebase SDK " + v + " load nahi hua", e); }
+  }
+  throw Error("Firebase load nahi ho paya. Internet, VPN ya ad-blocker check karein.");
+}
+let SDK;
+try { SDK = await loadSDK(); }
+catch (e) {
+  const b = document.getElementById("auth-msg");
+  if (b) { b.innerHTML = "<div><b>Site load nahi hui</b><span>" + e.message + " Page refresh karein.</span></div>"; b.hidden = false; }
+  throw e;
+}
+const { initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, getFirestore, doc, setDoc, getDoc, collection, getDocs, query, where, addDoc, serverTimestamp, increment, updateDoc } = SDK;
+
+// ====== APNI CONTACT DETAILS YAHAN LIKHEIN ======
+const CONTACT = { PHONE: "+91 91932 38838", WHATSAPP: "919193238838", EMAIL: "" };
+// WHATSAPP: country code ke saath, + aur space ke bina
+// ================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyBY6MlDc_Im52L66ZpRfyPToLzYZPd2YbI",
+  authDomain: "vikaa-82c18.firebaseapp.com",
+  projectId: "vikaa-82c18",
+  storageBucket: "vikaa-82c18.firebasestorage.app",
+  messagingSenderId: "949654726538",
+  appId: "1:949654726538:web:84e0cb191be0448e018a73",
+  measurementId: "G-KD1SJ66LYY"
+};
+// Shared Firebase setup: ek hi jagah SDK version, login, toast aur helpers.
+
+
+
+
+
+
+
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+// WhatsApp/Facebook/Instagram ke in-app browser mein Google login block hota hai (disallowed_useragent)
+const inApp = /FBAN|FBAV|Instagram|Snapchat|MicroMessenger|WhatsApp|; wv\)/i.test(navigator.userAgent);
+
+function showAuth(msg, withActions) {
+  const b = document.getElementById("auth-msg"); if (!b) return;
+  b.innerHTML = `<div><b>Google login nahi ho paya</b><span>${esc(msg)}</span></div>` +
+    (withActions ? `<div class="am-act"><button class="btn btn-dark" id="am-copy" type="button">Link copy karein</button><a class="btn btn-light" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome mein kholein</a></div>` : "") +
+    `<button class="am-x" type="button" aria-label="Close">×</button>`;
+  b.hidden = false;
+  b.querySelector(".am-x").onclick = () => { b.hidden = true; };
+  const c = b.querySelector("#am-copy");
+  if (c) c.onclick = () => navigator.clipboard?.writeText(location.href).then(() => toast("Link copy ho gaya. Chrome mein paste karein."));
+}
+getRedirectResult(auth).catch(e => showAuth(friendly(e) + " [" + (e.code || "error") + "]"));
+
+async function login() {
+  if (inApp) { showAuth("Ye in-app browser hai (WhatsApp/Facebook/Instagram). Google yahan login block karta hai. Link ko Chrome ya Safari mein kholein.", true); return; }
+  try {
+    await signInWithPopup(auth, provider);
+    const b = document.getElementById("auth-msg"); if (b) b.hidden = true;
+  } catch (e) {
+    if (["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(e.code)) return;
+    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"].includes(e.code)) {
+      try { return await signInWithRedirect(auth, provider); } catch (e2) { e = e2; }
+    }
+    showAuth(friendly(e) + " [" + (e.code || "error") + "]");
+  }
+}
+const logout = () => signOut(auth);
+
+const AUTH_ERR = {
+  "auth/unauthorized-domain": "Firebase Console > Authentication > Settings > Authorized domains mein apni site ka domain (USERNAME.github.io) add karein.",
+  "auth/operation-not-allowed": "Firebase Console > Authentication > Sign-in method mein Google provider ON karein (support email chunkar Save).",
+  "auth/popup-blocked": "Browser ne popup block kar diya. Popup allow karke dobara try karein.",
+  "auth/network-request-failed": "Internet connection check karein aur dobara try karein.",
+  "auth/web-storage-unsupported": "Browser cookies/storage band hai. Cookies ON karein ya private mode band karein.",
+  "auth/internal-error": "Firebase auth error. Apna API key aur authorized domain check karein.",
+  "auth/invalid-api-key": "Firebase apiKey galat hai. firebaseConfig dobara copy karein.",
+  "auth/too-many-requests": "Bahut zyada try ho gaye. Thodi der baad dobara try karein."
+};
+function friendly(e) {
+  if (String(e?.code || "").startsWith("auth/requests-from-referer")) return "Google Cloud Console > APIs & Services > Credentials mein Browser API key ke HTTP referrer restriction mein apni site (USERNAME.github.io/*) add karein.";
+  if (AUTH_ERR[e?.code]) return AUTH_ERR[e.code];
+  if (e?.code === "permission-denied") return "Permission denied. Firestore rules aur admin email check karein.";
+  return e?.message || "Kuch galat hua.";
+}
+function toast(m) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = m; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200);
+}
+const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function date(v) {
+  try { return v?.toDate ? v.toDate().toLocaleString() : v ? new Date(v).toLocaleString() : "—"; } catch (e) { return "—"; }
+}
+
+// HOME PAGE (index.html)
+
+
+
+const $ = id => document.getElementById(id);
+let currentUser = null, customer = null, allSoftware = [], activeCategory = "all";
+$("year").textContent = new Date().getFullYear();
+
+// ---- Visit tracking: login ke bina bhi. Har device 1 unique visitor, har session 1 visit ----
+try {
+  let vid = localStorage.getItem("vid");
+  if (!vid) {
+    vid = crypto.randomUUID(); localStorage.setItem("vid", vid);
+    setDoc(doc(db, "visitors", vid), { createdAt: serverTimestamp() }).catch(() => {});
+  }
+  if (!sessionStorage.getItem("visited")) {
+    sessionStorage.setItem("visited", "1");
+    addDoc(collection(db, "visits"), { vid, createdAt: serverTimestamp() }).catch(() => {});
+  }
+} catch (e) {}
+
+// ---- Login ----
+$("login-btn").onclick = () => login().catch(e => toast(friendly(e)));
+$("logout-btn").onclick = () => logout();
+async function saveProfile(name, mobile) {
+  name = name.trim();
+  if (!name) throw Error("Please enter your name.");
+  mobile = mobile.replace(/\D/g, "");
+  if (!/^[6-9]\d{9}$/.test(mobile)) throw Error("Enter a valid 10-digit mobile number.");
+  await setDoc(doc(db, "customers", currentUser.uid), { uid: currentUser.uid, name, email: currentUser.email || "", mobile, updatedAt: serverTimestamp() }, { merge: true });
+  customer = { ...customer, name, mobile };
+  return { name, mobile };
+}
+$("save-mobile").onclick = async () => {
+  if (!currentUser) return;
+  try { await saveProfile($("my-name").value, $("my-mobile").value); toast("Details saved. You can open the demos now."); } catch (e) { toast(friendly(e)); }
+};
+$("contact-form").onsubmit = async e => {
+  e.preventDefault();
+  if (!currentUser) { login().catch(err => toast(friendly(err))); return; }
+  const message = $("c-message").value.trim();
+  if (!message) { toast("Please write your message."); return; }
+  const btn = $("c-send"); btn.disabled = true;
+  try {
+    const p = await saveProfile($("c-name").value, $("c-mobile").value);
+    await addDoc(collection(db, "enquiries"), { uid: currentUser.uid, name: p.name, mobile: p.mobile, email: currentUser.email || "", message: message.slice(0, 1000), createdAt: serverTimestamp() });
+    $("c-message").value = ""; toast("Message sent. We will get back to you.");
+  } catch (err) { toast(friendly(err)); } finally { btn.disabled = false; }
+};
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  $("login-btn").hidden = !!user; $("logout-btn").hidden = !user;
+  $("c-send").textContent = user ? "Send message" : "Sign in with Google to send";
+  $("c-email").textContent = user?.email || "Not signed in";
+  if (!user) { $("user-label").textContent = ""; $("profile-strip").hidden = true; customer = null; return; }
+  $("user-label").textContent = user.displayName || user.email;
+  $("profile-strip").hidden = false; $("welcome-name").textContent = "Welcome, " + (user.displayName || "there");
+  try {
+    const ref = doc(db, "customers", user.uid), snap = await getDoc(ref);
+    if (snap.exists()) customer = snap.data();
+    else {
+      customer = { uid: user.uid, name: user.displayName || "Google User", email: user.email || "", mobile: "", createdAt: serverTimestamp() };
+      await setDoc(ref, customer);
+    }
+    $("my-name").value = $("c-name").value = customer.name || user.displayName || "";
+    $("my-mobile").value = $("c-mobile").value = customer.mobile || "";
+  } catch (e) { toast("Could not load profile: " + friendly(e)); }
+});
+
+// ---- Catalogue ----
+async function loadCatalog() {
+  try {
+    const [ss, cs, ts] = await Promise.all([
+      getDocs(query(collection(db, "software"), where("active", "==", true))),
+      getDocs(collection(db, "categories")),
+      getDocs(collection(db, "demoThumbnails"))
+    ]);
+    const thumbMap = Object.fromEntries(ts.docs.map(d => [d.id, d.data().imageUrl || ""]));
+    const builtInDemos = [
+      {id:"builtin-medical",name:"MediCare Medical Store",category:"Medical Store",description:"Medicine stock, batch and expiry tracking, billing and staff settings.",demoUrl:"demos/MediCare-Medical-Store.html",builtin:true,featured:true,icon:"💊"},
+      {id:"builtin-cosmetic",name:"GlamStore Cosmetic Shop",category:"Cosmetic Shop",description:"Product inventory, brand/category, billing, sales and employee permissions.",demoUrl:"demos/GlamStore-Cosmetic-Shop.html",builtin:true,featured:true,icon:"💄"},
+      {id:"builtin-bakery",name:"Bakery Manager",category:"Bakery",description:"Bakery product and order management demo.",demoUrl:"demos/bakery-demo.html",builtin:true,icon:"🎂"},
+      {id:"builtin-cloth",name:"Cloth Shop Manager",category:"Cloth Shop",description:"Clothing items, sizes, colours and billing demo.",demoUrl:"demos/cloth-demo.html",builtin:true,icon:"👕"},
+      {id:"builtin-school",name:"School Management",category:"School",description:"Student records, fees and attendance demo.",demoUrl:"demos/school-demo.html",builtin:true,icon:"🏫"},
+      {id:"builtin-clinic",name:"Clinic Manager",category:"Clinic",description:"Patient records, appointments and fee entries demo.",demoUrl:"demos/clinic-demo.html",builtin:true,icon:"🩺"},
+      {id:"builtin-hardware",name:"Hardware Store Manager",category:"Hardware Store",description:"Hardware stock, supplier and customer credit demo.",demoUrl:"demos/hardware-demo.html",builtin:true,icon:"🛠️"},
+      {id:"builtin-shoe",name:"Shoe Shop Manager",category:"Shoe Shop",description:"Footwear inventory and size-wise stock demo.",demoUrl:"demos/shoe-demo.html",builtin:true,icon:"👟"},
+      {id:"builtin-mobile",name:"Mobile Shop Manager",category:"Mobile Shop",description:"Device stock, IMEI details and repair job demo.",demoUrl:"demos/mobile-demo.html",builtin:true,icon:"📱"},
+      {id:"builtin-custom",name:"Custom Business Manager",category:"Custom Software",description:"Flexible records, billing and reports demo.",demoUrl:"demos/custom-demo.html",builtin:true,icon:"💻"}
+    ];
+    allSoftware = [...builtInDemos.map(x => ({...x, imageUrl: thumbMap[x.id] || ""})), ...ss.docs.map(d => ({ id: d.id, ...d.data() }))]
+      .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.sortOrder || 0) - (b.sortOrder || 0));
+    const allCats = [...cs.docs.map(d => ({ id: d.id, ...d.data() })), ...builtInDemos.map(x=>({name:x.category}))];
+    renderCategories([...new Map(allCats.map(c=>[c.name,c])).values()]);
+    renderSoftware();
+  } catch (e) {
+    $("software-grid").innerHTML = '<div class="empty-state">Demos could not be loaded. (' + esc(friendly(e)) + ')</div>';
+  }
+}
+function renderCategories(cats) {
+  const el = $("category-list");
+  el.innerHTML = '<button class="chip active" data-category="all">All software</button>';
+  cats.sort((a, b) => (a.name || "").localeCompare(b.name || "")).forEach(c => {
+    const b = document.createElement("button"); b.className = "chip"; b.dataset.category = c.name; b.textContent = c.name; el.append(b);
+  });
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    activeCategory = b.dataset.category;
+    el.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x === b));
+    renderSoftware();
+  });
+}
+function renderSoftware() {
+  const q = $("search").value.toLowerCase().trim(), grid = $("software-grid"); grid.innerHTML = "";
+  const items = allSoftware.filter(x => (activeCategory === "all" || x.category === activeCategory) && `${x.name} ${x.description} ${x.category}`.toLowerCase().includes(q));
+  if (!items.length) { grid.innerHTML = '<div class="empty-state">No demos found.</div>'; return; }
+  items.forEach(x => {
+    const card = document.createElement("article"); card.className = "software-card";
+    const image = x.imageUrl ? `<img src="${esc(x.imageUrl)}" alt="${esc(x.category || x.name)} thumbnail" loading="lazy">` : `<div class="thumb-placeholder"><span>${esc(x.icon || (x.name || "V").slice(0,1))}</span></div>`;
+    card.innerHTML = `<div class="card-image">${image}${x.featured ? '<span class="featured-tag">FEATURED</span>' : ""}</div><div class="card-content"><span class="card-category">${esc(x.category || "Software")}</span><h3>${esc(x.name)}</h3><p>${esc(x.description || "Open the demo to explore this software.")}</p><button class="btn btn-dark demo-btn">Open demo ↗</button></div>`;
+    card.querySelector("button").onclick = () => openDemo(x);
+    grid.append(card);
+  });
+}
+
+// Demo pehle turant kholta hai (mobile popup-blocker se bachne ke liye), tracking peeche chalti hai
+function openDemo(item) {
+  if (!currentUser) { toast("Please sign in with Google first."); login().catch(e => toast(friendly(e))); return; }
+  if (!customer?.mobile) { $("profile-strip").scrollIntoView({ behavior: "smooth", block: "center" }); $("my-mobile").focus(); toast("Please save your name and mobile number first."); return; }
+  window.open(item.demoUrl, "_blank", "noopener");
+  if (!item.builtin) {
+    addDoc(collection(db, "demoClicks"), { uid: currentUser.uid, name: currentUser.displayName || "", mobile: customer.mobile, softwareId: item.id, softwareName: item.name, createdAt: serverTimestamp() }).catch(console.warn);
+    updateDoc(doc(db, "software", item.id), { clickCount: increment(1) }).catch(console.warn);
+  }
+}
+$("search").addEventListener("input", renderSoftware);
+loadCatalog();
+
+$("ct-phone").href = "tel:" + CONTACT.PHONE.replace(/\s/g, ""); $("ct-phone").textContent = CONTACT.PHONE;
+$("ct-wa").href = "https://wa.me/" + CONTACT.WHATSAPP; $("ct-wa").textContent = "+" + CONTACT.WHATSAPP;
+if (CONTACT.EMAIL) { $("ct-mail").href = "mailto:" + CONTACT.EMAIL; $("ct-mail").textContent = CONTACT.EMAIL; } else $("ct-mail").parentElement.hidden = true;
+$("wa-float").href = "https://wa.me/" + CONTACT.WHATSAPP + "?text=" + encodeURIComponent("Hello, I saw your software demos and have a question.");
+</script></body></html>

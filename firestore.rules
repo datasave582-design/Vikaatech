@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == "PUT_ADMIN_GMAIL_HERE"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /software/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, delete: if isAdmin();
+      // Admin sab kuch badal sakta hai. Customer sirf clickCount ko +1 kar sakta hai.
+      allow update: if isAdmin()
+        || (signedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['clickCount'])
+            && request.resource.data.clickCount == resource.data.get('clickCount', 0) + 1);
+    }
+
+    match /demoThumbnails/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /customers/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.mobile is string
+        && (request.resource.data.mobile == '' || request.resource.data.mobile.matches('^[6-9][0-9]{9}$'));
+      allow delete: if isAdmin();
+    }
+
+    match /demoClicks/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Contact form messages (sirf login user bhej sakta hai)
+    match /enquiries/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'mobile', 'email', 'message', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.mobile is string && request.resource.data.mobile.matches('^[6-9][0-9]{9}$')
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 1000;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Login ke bina bhi visit ginti: har session ka ek record
+    match /visits/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['vid', 'createdAt'])
+        && request.resource.data.vid is string
+        && request.resource.data.vid.size() <= 64;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Har device ka ek record (unique visitors)
+    match /visitors/{vid} {
+      allow create: if vid.size() <= 64 && request.resource.data.keys().hasOnly(['createdAt']);
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
