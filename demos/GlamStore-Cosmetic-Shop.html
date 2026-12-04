@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlamStore – Cosmetic Shop Manager</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#fbf1f5;--cd:#fff;--tx:#3a1626;--mu:#87657a;--pr:#c2185b;--pr2:#8e1244;--bd:#f0d9e3;--rd:#d63b37;--yl:#c98408;--gr:#23904f;--rdb:#fde8e7;--ylb:#fff2d6;--grb:#def4e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a0e14;--cd:#27161f;--tx:#f6e6ed;--mu:#c29aab;--pr:#e0457f;--pr2:#a3295f;--bd:#4a2a39;--rd:#ff7a76;--yl:#f2b73f;--gr:#5ccf8a;--rdb:#47201f;--ylb:#43330f;--grb:#16392a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a0e14;--cd:#27161f;--tx:#f6e6ed;--mu:#c29aab;--pr:#e0457f;--pr2:#a3295f;--bd:#4a2a39;--rd:#ff7a76;--yl:#f2b73f;--gr:#5ccf8a;--rdb:#47201f;--ylb:#43330f;--grb:#16392a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding-bottom:76px}
+header{background:var(--pr2);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+header b{font-size:19px;letter-spacing:.2px}header small{opacity:.8;margin-left:auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:10px 2px;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:19px}nav button.on{color:var(--pr);font-weight:700;box-shadow:inset 0 3px 0 var(--pr)}
+main{max-width:1050px;margin:0 auto;padding:16px}
+h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:16px}
+.g{display:grid;gap:12px}.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.st{border-left:5px solid var(--pr)}.st.r{border-left-color:var(--rd)}.st.y{border-left-color:var(--yl)}.st.s{border-left-color:var(--gr)}
+.st i{font-style:normal;color:var(--mu);font-size:13px;display:block}.st b{font-size:22px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:3px}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.o{background:none;color:var(--pr);border:1px solid var(--pr)}.btn.d{background:var(--rd);color:#fff}.btn.sm{padding:5px 10px;font-size:13px}
+.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.bar input{flex:1;min-width:160px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-size:13px;font-weight:600}
+.bd{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
+.bd.r{background:var(--rdb);color:var(--rd)}.bd.y{background:var(--ylb);color:var(--yl)}.bd.g{background:var(--grb);color:var(--gr)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.md{background:var(--cd);width:100%;max-width:480px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:18px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f2 div:first-child{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);align-items:center}
+.row:last-child{border:0}.mu{color:var(--mu);font-size:13px}.qt{width:64px;padding:6px}
+.rc{font-family:ui-monospace,Menlo,monospace;font-size:13px}.rc h3{text-align:center;margin:0}.rc p{text-align:center;margin:2px 0 10px}
+.tot{font-size:20px;font-weight:700;display:flex;justify-content:space-between;padding-top:8px}
+.em{text-align:center;color:var(--mu);padding:22px 8px}.pk{cursor:pointer}.pk:hover{background:var(--bg)}
+input[type=checkbox]{width:auto}nav:empty{display:none}.lg{max-width:380px;margin:30px auto}.tb{display:flex;gap:6px;margin-bottom:12px}.tb button{flex:1}
+@media(min-width:760px){body{padding-bottom:0;padding-top:0}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--bd);justify-content:center;padding-bottom:0}
+nav button{flex:0 0 130px;flex-direction:row;justify-content:center;gap:6px;font-size:14px}
+.ov{align-items:center}.md{border-radius:16px}}
+@media print{header,nav,main{display:none}.ov{position:static;background:none}.md{max-width:none}.noprint{display:none}}
+
+.demo-disclaimer{margin:12px auto;max-width:1200px;padding:13px 16px;border:1px solid #f2c66d;border-left:5px solid #e49a18;border-radius:11px;background:#fff8e8;color:#553b12;font:14px/1.55 system-ui,sans-serif;display:grid;gap:4px}.demo-disclaimer b{font-weight:800}
+</style></head><body>
+<header><span style="font-size:24px">💄</span><b id="sn">GlamStore</b><small id="who"></small><button class="btn sm" id="lo" onclick="logout()" style="display:none;background:rgba(255,255,255,.2)">Logout</button></header>
+<div class="demo-disclaimer" role="note"><b>⚠️ यह केवल DEMO / PREVIEW है</b><span>इसमें कुछ फीचर्स, डिजाइन, डेटा या सेटिंग्स सीमित अथवा उदाहरण के लिए हो सकते हैं। Demo में कोई कमी दिखने का मतलब यह नहीं है कि आपके फाइनल सॉफ्टवेयर में भी कमी होगी। आपका असली प्रोडक्ट आपकी जरूरत और तय की गई सुविधाओं के अनुसार अलग से तैयार, कॉन्फ़िगर और टेस्ट किया जाएगा। डिलीवरी के समय आपको पूरा <b>READY TO USE</b> प्रोडक्ट दिया जाएगा।</span></div>
+<nav id="nv"></nav><main id="m"></main><div id="ov"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+(+n||0).toFixed(2);
+const iso=d=>d.toISOString().slice(0,10);
+const T=iso(new Date());
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const dl=d=>Math.ceil((new Date(d)-new Date(T))/864e5);
+let db=null,view='dash',cart=[];
+try{const r=localStorage.getItem('glamstore1');if(r)db=JSON.parse(r)}catch(e){}
+if(!db){db={n:1000,sales:[],meds:[['Matte Lipstick Ruby','Lakme','Lipstick','LP101',700,24,6,450],['Kajal Smudge-proof','Maybelline','Eyes','KJ22',45,8,10,199],['Vitamin C Face Serum','Minimalist','Skincare','VC09',300,30,8,599],['Sunscreen SPF 50','Neutrogena','Skincare','SN77',20,15,10,699],['Compact Powder','Lakme','Face','CP5',-10,12,5,275],['Rose Water Toner','Himalaya','Skincare','RW3',500,40,10,185],["HD Foundation Beige", "FC03", "Face", "FND03", 120, 15, 5, 899], ["Nail Paint Cherry", "NP11", "Nails", "NP11", 100, 38, 8, 149], ["Body Mist Bloom", "BM20", "Fragrance", "BM20", 300, 22, 8, 449], ["Hair Serum 50ml", "HS50", "Hair", "HS50", 120, 14, 5, 379], ["Sheet Mask Rose", "SMR1", "Skincare", "SMR1", 100, 40, 10, 99], ["Mascara Black", "MC01", "Eyes", "MC01", 250, 19, 5, 329], ["Highlighter Gold", "HG02", "Face", "HG02", 200, 11, 4, 549], ["Aloe Face Wash", "AFW1", "Skincare", "AFW1", 180, 24, 8, 249], ["Makeup Brush Set", "MBS12", "Tools", "MBS12", 300, 12, 4, 699]].map((a,i)=>({id:i+1,name:a[0],brand:a[1],cat:a[2],batch:a[3],exp:addD(a[4]),qty:a[5],minq:a[6],mrp:a[7]}))}}
+const save=()=>{try{localStorage.setItem('glamstore1',JSON.stringify(db))}catch(e){}};
+const H=s=>{let h=5381;for(const c of 'mc'+s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+db.shop=db.shop||{name:'GlamStore Cosmetic Shop',owner:'',phone:'',addr:'',gst:''};
+db.users=db.users||[{id:1,name:'Admin',user:'admin',pw:H('admin123'),role:'admin',on:true,perms:{}}];
+let me=null;
+try{const i=sessionStorage.getItem('gsme');me=db.users.find(u=>u.id==i&&u.on)||null}catch(e){}
+const can=p=>me&&(me.role=='admin'||me.perms[p]);
+const tabs=()=>[['dash','🏠','Dashboard'],['bill','🧾','Billing'],['stock','📦','Stock'],...(can('sales')?[['sales','📊','Sales']]:[]),...(me.role=='admin'?[['set','⚙️','Settings']]:[])];
+function go(v){view=v;render()}
+function render(){
+ if(!me){loginView();return}
+ $('#who').textContent=me.name+' · '+(me.role=='admin'?'Admin':'Staff');$('#lo').style.display='';$('#sn').textContent=db.shop.name;
+ if(!tabs().some(t=>t[0]==view))view='dash';
+ $('#nv').innerHTML=tabs().map(t=>`<button class="${t[0]==view?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ ({dash:vDash,bill:vBill,stock:vStock,sales:vSales,set:vSet})[view]();
+}
+function vDash(){
+ const M=db.meds,low=M.filter(x=>x.qty<=x.minq),ex=M.filter(x=>dl(x.exp)<=60).sort((a,b)=>a.exp<b.exp?-1:1);
+ const ts=db.sales.filter(s=>s.date.slice(0,10)==T),tot=ts.reduce((a,s)=>a+s.total,0);
+ const val=M.reduce((a,x)=>a+x.qty*x.mrp,0);
+ $('#m').innerHTML=`<h2>Aaj ka hisaab</h2><div class="g g4">
+ ${can('sales')?`<div class="c st s"><i>Aaj ki sale</i><b>${inr(tot)}</b><div class="mu">${ts.length} bill</div></div>`:`<div class="c st s"><i>Aaj ke bill</i><b>${ts.length}</b></div>`}
+ <div class="c st"><i>Total products</i><b>${M.length}</b><div class="mu">Stock value ${inr(val)}</div></div>
+ <div class="c st y"><i>Kam stock</i><b>${low.length}</b></div>
+ <div class="c st r"><i>Expiry alert</i><b>${ex.length}</b></div></div>
+ <div class="g g2" style="margin-top:12px">
+ <div class="c"><h3>⚠️ Kam stock wale product</h3>${low.length?low.map(x=>`<div class="row"><span>${esc(x.name)}</span><span class="bd ${x.qty==0?'r':'y'}">${x.qty} bacha</span></div>`).join(''):'<div class="em">Sab stock theek hai ✅</div>'}</div>
+ <div class="c"><h3>⏳ Expiry (60 din me)</h3>${ex.length?ex.map(x=>`<div class="row"><span>${esc(x.name)}<br><span class="mu">Batch ${esc(x.batch)} · ${x.exp}</span></span>${eb(x.exp)}</div>`).join(''):'<div class="em">Koi expiry nahi ✅</div>'}</div></div>${shopCard()}`;
+}
+function eb(d){const l=dl(d);return l<0?'<span class="bd r">Expired</span>':l<=60?`<span class="bd y">${l} din bache</span>`:`<span class="bd g">${d}</span>`}
+/* ---- Stock ---- */
+function vStock(){
+ $('#m').innerHTML=`<h2>Stock / Inventory</h2><div class="bar"><input id="q" placeholder="Product, brand ya batch search karein…" oninput="drawStock()">${can('stock')?'<button class="btn" onclick="form()">+ Naya product</button>':''}</div>
+ <div class="c tw"><table><thead><tr><th>Product</th><th>Brand</th><th>Category</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>MRP</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="mu">Sample demo data delete nahi kiya ja sakta. Edit ya naye records sirf isi browser/device mein save honge.</p>`;
+ drawStock();
+}
+function drawStock(){
+ const q=($('#q')?.value||'').toLowerCase();
+ const L=db.meds.filter(x=>(x.name+x.brand+x.cat+x.batch).toLowerCase().includes(q));
+ $('#tb').innerHTML=L.length?L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.brand)}</td><td>${esc(x.cat)}</td><td>${esc(x.batch)}</td><td>${eb(x.exp)}</td>
+ <td><span class="bd ${x.qty==0?'r':x.qty<=x.minq?'y':'g'}">${x.qty}</span></td><td>${inr(x.mrp)}</td>
+ <td>${can('stock')?`<button class="btn o sm" onclick="form(${x.id})">Edit</button> `:''}</td></tr>`).join(''):'<tr><td colspan="8" class="em">Koi product nahi mila. “Naya product” se add karein.</td></tr>';
+}
+let pend=null;
+function form(id){
+ const x=db.meds.find(m=>m.id==id)||{name:'',brand:'',cat:'',batch:'',exp:addD(365),qty:0,minq:10,mrp:0};
+ const f=(k,l,t='text')=>`<div><label>${l}</label><input id="f_${k}" type="${t}" value="${esc(x[k])}"></div>`;
+ $('#ov').innerHTML=`<div class="ov" onclick="if(event.target==this)cls()"><div class="md"><h3>${id?'Product edit karein':'Naya product'}</h3><div class="f2">
+ ${f('name','Product ka naam')}${f('brand','Brand')}${f('cat','Category (Lipstick, Skincare…)')}${f('batch','Batch no.')}${f('exp','Expiry date','date')}${f('qty','Quantity','number')}${f('minq','Kam stock alert (qty)','number')}${f('mrp','MRP / price (₹)','number')}</div>
+ <p id="er" class="mu" style="color:var(--rd)"></p><div class="bar"><button class="btn" onclick="sv(${id||0})">Save karein</button><button class="btn o" onclick="cls()">Cancel</button></div></div></div>`;
+}
+function sv(id){
+ const g=k=>$('#f_'+k).value.trim(),o={name:g('name'),brand:g('brand'),cat:g('cat'),batch:g('batch'),exp:g('exp'),qty:Math.max(0,parseInt(g('qty'))||0),minq:parseInt(g('minq'))||0,mrp:parseFloat(g('mrp'))||0};
+ if(!o.name||!o.exp||o.mrp<=0){$('#er').textContent='Naam, expiry aur price bharna zaroori hai.';return}
+ if(id)Object.assign(db.meds.find(m=>m.id==id),o);else db.meds.push({id:Date.now(),...o});
+ save();cls();render();
+}
+const cls=()=>$('#ov').innerHTML='';
+/* ---- Billing ---- */
+function vBill(){
+ $('#m').innerHTML=`<h2>Naya bill</h2><div class="g g2"><div class="c"><h3>Product dhundhein</h3><input id="bq" placeholder="Naam likhein…" oninput="drawSr()"><div id="sr" style="margin-top:8px"></div></div>
+ <div class="c"><h3>Cart</h3><div id="ct"></div></div></div>`;
+ drawSr();drawCart();
+}
+function drawSr(){
+ const q=($('#bq')?.value||'').toLowerCase(),L=db.meds.filter(x=>x.qty>0&&dl(x.exp)>=0&&(x.name+' '+x.brand).toLowerCase().includes(q)).slice(0,8);
+ $('#sr').innerHTML=L.length?L.map(x=>`<div class="row pk" onclick="addC(${x.id})"><span>${esc(x.name)}<br><span class="mu">${esc(x.brand)} · Stock ${x.qty} · ${x.exp}</span></span><b>${inr(x.mrp)}</b></div>`).join(''):'<div class="em">Bechne layak product nahi mila</div>';
+}
+function addC(id){const c=cart.find(i=>i.id==id);if(c)c.q++;else cart.push({id,q:1});drawCart()}
+function qty(id,v){const c=cart.find(i=>i.id==id),m=db.meds.find(x=>x.id==id);c.q=Math.min(m.qty,Math.max(1,parseInt(v)||1));drawCart()}
+function rm(id){cart=cart.filter(i=>i.id!=id);drawCart()}
+function sums(){const s=cart.reduce((a,i)=>a+i.q*db.meds.find(m=>m.id==i.id).mrp,0),d=Math.min(100,Math.max(0,parseFloat($('#ds')?.value)||0));return{s,d,t:s-s*d/100}}
+function drawCart(){
+ const keep={c:$('#cu')?.value||'',d:$('#ds')?.value||''};
+ if(!cart.length){$('#ct').innerHTML='<div class="em">Cart khaali hai. Left se product chunein.</div>';return}
+ $('#ct').innerHTML=cart.map(i=>{const m=db.meds.find(x=>x.id==i.id);return`<div class="row"><span>${esc(m.name)}<br><span class="mu">${inr(m.mrp)} each</span></span>
+ <span><input class="qt" type="number" min="1" max="${m.qty}" value="${i.q}" onchange="qty(${i.id},this.value)"> <b>${inr(i.q*m.mrp)}</b> <button class="btn d sm" onclick="rm(${i.id})">✕</button></span></div>`}).join('')+
+ `<div class="f2" style="margin-top:10px"><div><label>Customer ka naam (optional)</label><input id="cu" value="${esc(keep.c)}"></div><div><label>Discount %</label><input id="ds" type="number" min="0" max="100" value="${esc(keep.d)}" onchange="drawCart()" ${can('disc')?'':'disabled'}></div></div>
+ <div class="tot"><span>Total</span><span id="tt">${inr(sums().t)}</span></div><button class="btn" style="width:100%;margin-top:10px" onclick="gen()">Bill banayein</button>`;
+}
+function gen(){
+ const {s,d,t}=sums();
+ const items=cart.map(i=>{const m=db.meds.find(x=>x.id==i.id);return{n:m.name,b:m.batch,q:i.q,p:m.mrp}});
+ cart.forEach(i=>{db.meds.find(x=>x.id==i.id).qty-=i.q});
+ const sale={no:'B'+(++db.n),date:new Date().toISOString(),cust:$('#cu').value.trim()||'Walk-in',by:me.name,items,sub:s,disc:d,total:t};
+ db.sales.unshift(sale);save();cart=[];render();rcpt(sale.no);
+}
+function rcpt(no){
+ const s=db.sales.find(x=>x.no==no),dt=new Date(s.date).toLocaleString('en-IN');
+ $('#ov').innerHTML=`<div class="ov" onclick="if(event.target==this)cls()"><div class="md"><div class="rc"><h3>💄 ${esc(db.shop.name)}</h3><p>${esc(db.shop.addr)}${db.shop.phone?'<br>Ph: '+esc(db.shop.phone):''}${db.shop.gst?'<br>GST: '+esc(db.shop.gst):''}<br>Bill ${s.no} · ${dt}<br>Customer: ${esc(s.cust)}${s.by?' · By: '+esc(s.by):''}</p>
+ ${s.items.map(i=>`<div class="row"><span>${esc(i.n)}<br>${i.q} × ${inr(i.p)}</span><span>${inr(i.q*i.p)}</span></div>`).join('')}
+ <div class="row"><span>Subtotal</span><span>${inr(s.sub)}</span></div>${s.disc?`<div class="row"><span>Discount ${s.disc}%</span><span>-${inr(s.sub*s.disc/100)}</span></div>`:''}
+ <div class="tot"><span>Total</span><span>${inr(s.total)}</span></div><p style="margin-top:12px">Dhanyavaad! Phir padharein 💖</p></div>
+ <button class="btn noprint" style="width:100%" onclick="cls()">Band karein</button></div></div>`;
+}
+/* ---- Sales ---- */
+function vSales(){
+ const S=db.sales,tot=S.reduce((a,s)=>a+s.total,0);
+ $('#m').innerHTML=`<h2>Sales history</h2><div class="g g4" style="margin-bottom:12px"><div class="c st s"><i>Kul bikri</i><b>${inr(tot)}</b></div><div class="c st"><i>Total bill</i><b>${S.length}</b></div></div>
+ <div class="c">${S.length?S.map(s=>`<div class="row pk" onclick="rcpt('${s.no}')"><span><b>${s.no}</b> · ${esc(s.cust)}<br><span class="mu">${new Date(s.date).toLocaleString('en-IN')} · ${s.items.length} item${s.by?' · '+esc(s.by):''}</span></span><b>${inr(s.total)}</b></div>`).join(''):'<div class="em">Abhi koi bill nahi bana. Billing se shuru karein.</div>'}</div>`;
+}
+
+function shopCard(){const s=db.shop,q=encodeURIComponent(s.name+' '+s.addr);
+ return `<div class="c" style="margin-top:12px"><h3>🏪 ${esc(s.name)}</h3>${s.owner?`<div class="mu">Malik: ${esc(s.owner)}</div>`:''}${s.addr?`<div>📍 ${esc(s.addr)}</div>`:''}${s.phone?`<div>📞 <a href="tel:${esc(s.phone)}" style="color:var(--pr)">${esc(s.phone)}</a></div>`:''}${s.gst?`<div class="mu">GST: ${esc(s.gst)}</div>`:''}
+ ${s.addr?`<iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q=${q}&output=embed" style="width:100%;height:220px;border:0;border-radius:8px;margin-top:8px"></iframe><p><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" style="color:var(--pr)">Google Maps me kholein</a></p>`:'<div class="mu">Address Settings me daalein, map yahan dikhega.</div>'}</div>`}
+/* ---- Login ---- */
+let lr='admin',lerr='';
+function loginView(){
+ $('#nv').innerHTML='';$('#who').textContent='';$('#lo').style.display='none';$('#sn').textContent=db.shop.name;
+ const ad=db.users.find(u=>u.role=='admin'),hint=ad&&ad.pw==H('admin123');
+ $('#m').innerHTML=`<div class="c lg"><h2>Login</h2><div class="tb"><button class="btn ${lr=='admin'?'':'o'}" onclick="lr='admin';lerr='';loginView()">Admin</button><button class="btn ${lr=='emp'?'':'o'}" onclick="lr='emp';lerr='';loginView()">Employee</button></div>
+ <label>Username</label><input id="lu" autocomplete="username" autocapitalize="none"><label style="margin-top:10px">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">
+ <p style="color:var(--rd);min-height:20px">${lerr}</p><button class="btn" style="width:100%" onclick="login()">Login karein</button>
+ ${hint&&lr=='admin'?'<p class="mu">Pehli baar: username <b>admin</b>, password <b>admin123</b>. Login ke baad Settings me password badal dein.</p>':''}</div>`;
+}
+function login(){
+ const u=db.users.find(x=>x.user==$('#lu').value.trim().toLowerCase()&&x.role==lr);
+ if(!u||u.pw!=H($('#lp').value))lerr='Username ya password galat hai.';
+ else if(!u.on)lerr='Ye account band hai. Admin se sampark karein.';
+ else{me=u;lerr='';view='dash';try{sessionStorage.setItem('gsme',u.id)}catch(e){}}
+ render();
+}
+function logout(){me=null;try{sessionStorage.removeItem('gsme')}catch(e){}render()}
+/* ---- Settings & Staff ---- */
+let pd=null;
+function vSet(){
+ const s=db.shop,fld=(k,l,t='text')=>`<div><label>${l}</label><input id="s_${k}" type="${t}" value="${esc(s[k])}"></div>`;
+ $('#m').innerHTML=`<h2>Settings</h2><div class="g g2"><div class="c"><h3>🏪 Dukaan ki jaankari</h3><div class="f2">${fld('name','Shop ka naam')}${fld('owner','Malik ka naam')}${fld('phone','Mobile no.','tel')}${fld('gst','GST no.')}${fld('addr','Poora address (map isi se dikhega)')}</div>
+ <p id="sm" class="mu"></p><button class="btn" onclick="setShop()">Save karein</button></div>
+ <div class="c"><h3>➕ Naya employee</h3><div class="f2"><div><label>Naam</label><input id="e_n"></div><div><label>Username</label><input id="e_u" autocapitalize="none"></div><div><label>Password (4+ akshar)</label><input id="e_p"></div></div>
+ <p id="em2" style="color:var(--rd)"></p><button class="btn" onclick="addEmp()">Employee jodein</button></div></div>
+ <div class="c" style="margin-top:12px"><h3>👥 Staff aur permissions</h3>${db.users.map(staffRow).join('')}</div>
+ <div class="c" style="margin-top:12px"><h3>💾 Backup</h3><p class="mu">Data sirf is browser me rehta hai. Roz backup download kar lein.</p><button class="btn" onclick="backup()">Backup download</button> <label class="btn o" style="display:inline-block;margin:0;cursor:pointer">Backup restore<input type="file" accept=".json" hidden onchange="restore(this)"></label></div>`;
+}
+function staffRow(u){
+ const p=u.perms||{},cb=(k,l)=>`<label style="display:inline-flex;gap:5px;align-items:center;margin:0 10px 0 0"><input type="checkbox" ${p[k]?'checked':''} onchange="tg(${u.id},'${k}')">${l}</label>`;
+ return `<div class="row" style="flex-wrap:wrap"><span><b>${esc(u.name)}</b> <span class="mu">@${esc(u.user)}</span> ${u.role=='admin'?'<span class="bd g">Admin</span>':`<span class="bd ${u.on?'g':'r'}">${u.on?'Chalu':'Band'}</span>`}</span>
+ <span>${u.role=='emp'?`<button class="btn o sm" onclick="tg(${u.id},'on')">${u.on?'Band karein':'Chalu karein'}</button> `:''}<button class="btn o sm" onclick="pwForm(${u.id})">Password</button>${u.role=='emp'?` <button class="btn d sm" onclick="delU(${u.id})">${pd==u.id?'Pakka?':'Hatayein'}</button>`:''}</span>
+ ${u.role=='emp'?`<div style="width:100%;margin-top:6px">${cb('stock','Stock edit')}${cb('sales','Sales dekhna')}${cb('disc','Discount dena')}</div>`:''}</div>`}
+function setShop(){['name','owner','phone','gst','addr'].forEach(k=>db.shop[k]=$('#s_'+k).value.trim());if(!db.shop.name)db.shop.name='Cosmetic Shop';save();$('#sn').textContent=db.shop.name;$('#sm').textContent='Save ho gaya ✅'}
+function addEmp(){
+ const n=$('#e_n').value.trim(),u=$('#e_u').value.trim().toLowerCase(),p=$('#e_p').value,e=$('#em2');
+ if(!n||!u||p.length<4){e.textContent='Naam, username aur 4+ akshar ka password zaroori hai.';return}
+ if(db.users.some(x=>x.user==u)){e.textContent='Ye username pehle se hai.';return}
+ db.users.push({id:Date.now(),name:n,user:u,pw:H(p),role:'emp',on:true,perms:{}});save();vSet()}
+function tg(id,k){const u=db.users.find(x=>x.id==id);if(k=='on')u.on=!u.on;else u.perms[k]=!u.perms[k];save();vSet()}
+function delU(id){if(pd==id){db.users=db.users.filter(x=>x.id!=id);pd=null}else pd=id;save();vSet()}
+function pwForm(id){$('#ov').innerHTML=`<div class="ov" onclick="if(event.target==this)cls()"><div class="md"><h3>Naya password</h3><input id="np" placeholder="Kam se kam 4 akshar"><p id="pe" style="color:var(--rd)"></p><div class="bar"><button class="btn" onclick="pwSave(${id})">Save karein</button><button class="btn o" onclick="cls()">Cancel</button></div></div></div>`}
+function pwSave(id){const p=$('#np').value;if(p.length<4){$('#pe').textContent='Kam se kam 4 akshar chahiye.';return}db.users.find(x=>x.id==id).pw=H(p);save();cls();vSet()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='glamstore-backup-'+T+'.json';a.click()}
+function restore(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.meds||!d.users)throw 0;db=d;save();logout()}catch(e){$('#m').insertAdjacentHTML('afterbegin','<p style="color:var(--rd)">Ye valid backup file nahi hai.</p>')}};r.readAsText(f)}
+render();
+</script></body></html>
