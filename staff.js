@@ -16,8 +16,8 @@ let as="doctor",stop;
 
 function login(){
  root.innerHTML=`<h1>Clinic login</h1><button data-as="doctor">Doctor</button><button data-as="staff" class="alt">Staff</button>
- <input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ characters)">
- <button id="in">Log in</button><button id="up" class="alt">Create account</button><button id="go" class="alt">Continue with Google</button><p id="msg"></p>`;
+ <div style="display:none"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ characters)">
+ <button id="in">Log in</button><button id="up" class="alt">Create account</button></div><button id="go" class="alt">Continue with Google</button><p id="msg"></p>`;
  const tabs=root.querySelectorAll("[data-as]");
  tabs.forEach(b=>{b.className=b.dataset.as===as?"on":"alt";b.onclick=()=>{as=b.dataset.as;tabs.forEach(x=>x.className=x===b?"on":"alt")}});
  $("#in").onclick=()=>run(()=>signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value));
@@ -36,7 +36,7 @@ async function panel(u){
  if(!me)return gate("This email has not been added to the clinic. Ask the doctor to add it.");
  if(me.role!==as)return gate(`This account is a ${me.role} account. Log out and choose ${me.role}.`);
  const doctor=me.role==="doctor";
- root.innerHTML=`<h1>${esc(biz.name)}: ${doctor?"Doctor":"Staff"}</h1><button id="out" class="alt">Log out</button>
+ root.innerHTML=`<h1>${esc(biz.name)}: ${doctor?"Doctor":"Staff"}</h1><button id="out" class="alt">Log out</button> ${doctor?`<a href="/reports.html?shop=${encodeURIComponent(slug)}">Reports</a>`:""}
  <input id="day" type="date" value="${today()}"><select id="who"></select><p id="msg"></p><div id="list"></div>
  ${doctor?`<div class="p"><b>Team</b><input id="te" type="email" placeholder="Person's email"><select id="tr"><option value="staff">Staff</option>${owner?'<option value="doctor">Doctor</option>':""}</select><button id="add">Add person</button><div id="team"></div></div>`:""}`;
  $("#out").onclick=()=>signOut(auth);

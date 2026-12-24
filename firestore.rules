@@ -145,11 +145,6 @@ service cloud.firestore {
                     && request.resource.data.get('eta','').size() <= 60;
       allow delete: if false;
     }
-    // a booking that is being created in this same write
-    function newBooking(slug, id) {
-      let p = /databases/$(database)/documents/businesses/$(slug)/bookings/$(id);
-      return !exists(p) && existsAfter(p);
-    }
     // ---------- clinic team (doctor / staff logins) ----------
     function teamPath(slug) { return /databases/$(database)/documents/businesses/$(slug)/team/$(request.auth.token.email.lower()); }
     function isMember(slug) { return verified() && exists(teamPath(slug)) && biz(slug).status == 'active' && bookingOK(slug); }
@@ -174,8 +169,6 @@ service cloud.firestore {
                     && bookingOK(slug)
                     && sid.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}(_[a-z0-9]{1,12})?$')
                     && request.resource.data.keys().hasOnly(['date','time','bid'])
-                    && request.resource.data.bid is string && newBooking(slug, request.resource.data.bid)
-                    && getAfter(/databases/$(database)/documents/businesses/$(slug)/bookings/$(request.resource.data.bid)).data.sids.hasAny([sid])
                     && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
                     && request.resource.data.time is string && request.resource.data.time.matches('^[0-9]{2}:[0-9]{2}$');
       allow update: if false;
@@ -188,12 +181,10 @@ service cloud.firestore {
       allow create: if biz(slug).status == 'active' && tokOK(slug)
                     && cid.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}(_[a-z0-9]{1,12})?$')
                     && request.resource.data.keys().hasOnly(['n','now','date','last'])
-                    && newBooking(slug, request.resource.data.last)
                     && request.resource.data.n == 1 && request.resource.data.now == 0
                     && request.resource.data.date is string && cid[0:10] == request.resource.data.date;
       allow update: if tokOK(slug) && (
-                      (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n','last']) && request.resource.data.n == resource.data.n + 1
-                        && newBooking(slug, request.resource.data.last))
+                      (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n','last']) && request.resource.data.n == resource.data.n + 1)
                       || ((isOwner(slug) || isMember(slug))
                           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['now'])
                           && request.resource.data.now is int && request.resource.data.now >= 0));
@@ -257,7 +248,6 @@ service cloud.firestore {
                     && request.resource.data.get('prov', '') is string && request.resource.data.get('prov', '').size() <= 30
                     && (!('token' in request.resource.data) || (tokOK(slug) && request.resource.data.token is int
                          && request.resource.data.token == getAfter(/databases/$(database)/documents/businesses/$(slug)/tokens/$(request.resource.data.sid[0:10] + request.resource.data.sid[15:])).data.n))
-                    && !exists(/databases/$(database)/documents/businesses/$(slug)/slots/$(request.resource.data.sid))
                     && existsAfter(/databases/$(database)/documents/businesses/$(slug)/slots/$(request.resource.data.sid));
       allow get, list: if request.auth != null && (biz(slug).ownerUid == request.auth.uid || isAdmin() || isMember(slug));
       allow update: if (isOwner(slug)

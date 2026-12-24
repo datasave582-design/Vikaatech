@@ -270,10 +270,10 @@ async function renderPublic(slug){
 const IN_APP=/FBAN|FBAV|Instagram|Snapchat|LinkedInApp|Twitter|; wv\)/i.test(navigator.userAgent);
 function renderAuth(){
   root.innerHTML=`<div class="top"><a class="logo" href="/">Vikaa<span>Tech</span></a><a class="btn light sm" href="/">Back to website</a></div><div class="w"><div class="card"><h2>Log in or create an account</h2><p class="small" style="margin-top:-6px">New here? Sign up, then send a page request. Our team will review it and publish your business page.</p><div id="msg" class="msg"></div>
-  ${IN_APP?'<div class="msg" style="display:block">You are inside an app’s built-in browser, where Google sign-in often fails. Tap ⋮ and choose “Open in Chrome”, or log in with your email below.</div>':""}<button class="block" id="gg">Continue with Google</button><p class="small" style="text-align:center">or use your email (works on every phone)</p>
+  ${IN_APP?'<div class="msg" style="display:block">You are inside an app’s built-in browser, where Google sign-in often fails. Tap ⋮ and choose “Open in Chrome”.</div>':""}<button class="block" id="gg">Continue with Google</button><div style="display:none">
   <label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password (at least 8 characters)</label><input id="pw" type="password" autocomplete="current-password">
   <div class="row"><button id="li">Log in</button><button class="sec" id="su">Sign up</button></div>
-  <p><a href="#" id="fp" class="small">Forgot your password?</a></p><p class="small">Trouble logging in? <a target="_blank" rel="noopener" href="https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent("Hello VikaaTech, I cannot log in to my account.")}">Message us on WhatsApp</a></p></div></div>`;
+  <p><a href="#" id="fp" class="small">Forgot your password?</a></p></div><p class="small">Trouble logging in? <a target="_blank" rel="noopener" href="https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent("Hello VikaaTech, I cannot log in to my account.")}">Message us on WhatsApp</a></p></div></div>`;
   const run=async f=>{try{await f()}catch(e){msg(errText(e))}};
   $("#gg").onclick=()=>run(()=>googleLogin());
   $("#li").onclick=()=>run(()=>signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value));
