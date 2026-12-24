@@ -11,14 +11,22 @@ const fail=e=>{const m=$("#msg")||root;m.textContent=e.code==="permission-denied
 const view=()=>{const t=$("#q").value.trim().toLowerCase(),st=$("#st").value;
  return rows.filter(r=>(!st||r.status===st)&&(!t||`${r.name} ${r.phone} ${r.what} ${r.token}`.toLowerCase().includes(t)))};
 function paint(){
- const v=view(),done=v.filter(r=>["done","delivered"].includes(r.status)),off=v.filter(r=>["cancelled","noshow"].includes(r.status)),sum=a=>a.reduce((x,r)=>x+r.total,0);
- const pending=v.filter(r=>!done.includes(r)&&!off.includes(r));
- const card=(l,n)=>`<div class="p">${l}<b class="n">${n}</b></div>`,days={};
- v.forEach(r=>{const d=days[r.date]||={c:0,e:0};d.c++;if(done.includes(r))d.e+=r.total});
- $("#out").innerHTML=`<div class="g">${card("Total",v.length)}${card("Completed",done.length)}${card("Earning (completed)",rs(sum(done)))}${card("Pending amount",rs(sum(pending)))}${card("Cancelled / no show",off.length)}${card("UPI orders (completed)",rs(sum(done.filter(r=>r.pay==="upi"))))}</div>
- <div class="p"><table><tr><th>Date</th><th>Count</th><th>Earning</th></tr>${Object.keys(days).sort().reverse().map(d=>`<tr><td>${d}</td><td>${days[d].c}</td><td>${rs(days[d].e)}</td></tr>`).join("")}</table></div>
- ${v.map(r=>`<div class="p"><b>${r.date} ${r.time}</b> ${r.token?"Token #"+r.token:""}<br>${esc(r.name)} · ${esc(r.phone)}<br>${esc(r.what)}<br>${rs(r.total)} · ${esc(r.status)}</div>`).join("")||"<p>No records for this filter.</p>"}`;
+ const v=view(),done=v.filter(r=>["done","delivered"].includes(r.status)),off=v.filter(r=>["cancelled","noshow"].includes(r.status));
+ const sum=a=>a.reduce((x,r)=>x+r.total,0),card=(l,n)=>`<div class="c"><span>${l}</span><b>${n}</b></div>`,days={};
+ v.forEach(r=>{const d=days[r.date]||={c:0,d:0,e:0};d.c++;if(done.includes(r)){d.d++;d.e+=r.total}});
+ const tbl=(h,b)=>`<div class="p"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${b}</table></div>`;
+ $("#out").innerHTML=`<div class="g">${card("Total",v.length)}${card("Completed",done.length)}${card("Earning",rs(sum(done)))}${card("Cancelled",off.length)}</div>`
+ +(!v.length?'<div class="p">No records found.</div>':
+  (Object.keys(days).length>1?"<h3>Day-wise summary</h3>"+tbl(["Date","Total","Done","Earning"],Object.keys(days).sort().reverse().map(d=>`<tr><td>${d}</td><td>${days[d].c}</td><td>${days[d].d}</td><td>${rs(days[d].e)}</td></tr>`).join("")):"")
+  +"<h3>Details</h3>"+tbl(["Date / time","Name","Item","Amount","Status"],v.map(r=>`<tr><td>${r.date}<br>${esc(r.time)}${r.token?" · #"+esc(r.token):""}</td><td>${esc(r.name)}<br><small>${esc(r.phone)}</small></td><td>${esc(r.what)}</td><td>${rs(r.total)}</td><td><i class="s ${esc(r.status)}">${esc(r.status)}</i></td></tr>`).join("")));
 }
+function range(k){
+ const d=new Date(day(new Date())+"T00:00:00Z"),iso=x=>x.toISOString().slice(0,10),a=new Date(d),b=new Date(d);
+ if(k==="week"){a.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);b.setTime(a.getTime()+6*864e5)}
+ if(k==="month"){a.setUTCDate(1);b.setUTCMonth(d.getUTCMonth()+1,0)}
+ $("#from").value=iso(a);$("#to").value=iso(b);
+}
+const mark=k=>root.querySelectorAll("[data-r]").forEach(x=>x.className=x.dataset.r===k?"on":"");
 async function extra(a,b){
  try{const s=await getDocs(query(collection(db,"businesses",slug,"records"),where("date",">=",a),where("date","<=",b)));
   return s.docs.map(d=>d.data()).filter(x=>x.kind===$("#type").value).map(x=>({...x,token:"",src:"manual"}))}
@@ -66,10 +74,16 @@ onAuthStateChanged(auth,async u=>{
   if(!slug){root.innerHTML='<p>No shop is linked to this account.</p><button id="lo">Log out</button>';$("#lo").onclick=()=>signOut(auth);return}
   const biz=(await getDoc(doc(db,"businesses",slug))).data();
   const clinic=/clinic|hospital|doctor|dental|diagnostic|pathology|nursing|physio/i.test(biz.category||""),now=day(new Date());
-  root.innerHTML=`<h2>${esc(biz.name)}: reports</h2><select id="type"><option value="bookings">Appointments and bookings</option><option value="orders" ${clinic?"":"selected"}>Orders</option></select>
-  <div class="g"><label>From<input id="from" type="date" value="${now.slice(0,8)}01"></label><label>To<input id="to" type="date" value="${now}"></label></div>
-  <input id="q" placeholder="Search name, mobile, item or token"><select id="st"></select><button id="csv">Export Excel</button> <button id="cp">Copy</button> <button id="pr">Print / PDF</button> <label>Import CSV<input id="im" type="file" accept=".csv"></label><button id="lo">Log out</button><p id="msg"></p><div id="out"></div>`;
-  ["type","from","to"].forEach(i=>$("#"+i).onchange=()=>load().catch(fail));
+  root.innerHTML=`<header><h2>${esc(biz.name)}</h2><button id="lo">Log out</button></header>
+  <nav><button data-r="today">Daily</button><button data-r="week">Weekly</button><button data-r="month">Monthly</button></nav>
+  <div class="f"><label>From<input id="from" type="date"></label><label>To<input id="to" type="date"></label>
+  <select id="type"><option value="bookings">Appointments</option><option value="orders" ${clinic?"":"selected"}>Orders</option></select><select id="st"></select></div>
+  <input id="q" placeholder="Search name, mobile or token">
+  <nav><button id="pr">Print / PDF</button><button id="csv">Export</button><button id="cp">Copy</button><label class="b">Import<input id="im" type="file" accept=".csv" hidden></label></nav>
+  <p id="msg"></p><div id="out"></div>`;
+  root.querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>{range(x.dataset.r);mark(x.dataset.r);load().catch(fail)});
+  range("today");mark("today");
+  ["type","from","to"].forEach(i=>$("#"+i).onchange=()=>{if(i!=="type")mark("");load().catch(fail)});
   $("#q").oninput=paint;$("#st").onchange=paint;$("#csv").onclick=csv;$("#pr").onclick=()=>print();
   $("#cp").onclick=()=>navigator.clipboard.writeText(table().map(r=>r.map(v=>String(v??"").replace(/^[=+\-@]/,"'$&").replace(/\s+/g," ")).join("\t")).join("\n")).then(()=>$("#msg").textContent="Copied.",fail);
   $("#im").onchange=e=>{const f=e.target.files[0];if(f)imp(f).catch(fail);e.target.value=""};$("#lo").onclick=()=>signOut(auth);
