@@ -1,71 +1,361 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
+
+    // ---------- helpers ----------
     function isAdmin() {
-      return signedIn()
-        && request.auth.token.email == "PUT_ADMIN_GMAIL_HERE"
-        && request.auth.token.email_verified == true;
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // Email must be verified (Google accounts always are). Stops fake / hijacked sign-ups.
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    // Prices and limits live ONLY in config/plans, which only an admin can write.
+    // Falls back to built-in limits if the document does not exist yet.
+    function plans() {
+      return exists(/databases/$(database)/documents/config/plans)
+        ? get(/databases/$(database)/documents/config/plans).data
+        : {
+            'basic':    {'links': 8,  'products': 100, 'upi': false, 'orders': false, 'delivery': false}
+          };
+    }
+    // Slot + Token + Reports: only when the plan has 'token' AND the admin switched it on for this shop (tokenOn)
+    function tokOK(slug) { return plans()[biz(slug).plan].get('token', false) == true && biz(slug).get('tokenOn', false) == true; }
+    function bookingOK(slug) { return plans()[biz(slug).plan].get('booking', false) == true || tokOK(slug); }
+    function biz(slug) { return get(/databases/$(database)/documents/businesses/$(slug)).data; }
+    // Owner e-mail hand-over: an admin links one e-mail to one shop (collection ownerLinks). Whoever logs in with that
+    // VERIFIED e-mail may take the shop over: only ownerUid changes, and only to their own uid.
+    function linkedTo(slug) {
+      return verified() && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/ownerLinks/$(request.auth.token.email.lower()))
+        && get(/databases/$(database)/documents/ownerLinks/$(request.auth.token.email.lower())).data.slug == slug;
+    }
+    function reservedSlug(s) {
+      return s in ['admin','app','api','www','login','logout','shop','shops','index','vikaatech','vikaa','support','official','help','static','assets','js','css','icons','theme'];
     }
 
-    match /software/{id} {
-      allow read: if resource.data.active == true || isAdmin();
-      allow create, delete: if isAdmin();
-      // Admin sab kuch badal sakta hai. Customer sirf clickCount ko +1 kar sakta hai.
-      allow update: if isAdmin()
-        || (signedIn()
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['clickCount'])
-            && request.resource.data.clickCount == resource.data.get('clickCount', 0) + 1);
+    // ---------- admins (cannot be created or changed from the app) ----------
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
     }
 
-    match /demoThumbnails/{id} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
-    }
-
-    match /categories/{id} {
-      allow read: if true;
-      allow create, update, delete: if isAdmin();
-    }
-
-    match /customers/{uid} {
-      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
-      allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 120
-        && request.resource.data.mobile is string
-        && (request.resource.data.mobile == '' || request.resource.data.mobile.matches('^[6-9][0-9]{9}$'));
+    // ---------- owner e-mail links (private: the e-mail is the document id, never stored on the public shop page) ----------
+    match /ownerLinks/{em} {
+      allow get: if isAdmin()
+                 || (verified() && request.auth.token.email != null && request.auth.token.email.lower() == em);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+                            && em == em.lower()
+                            && em.matches('^[^/@ ]+@[^/@ ]+[.][^/@ ]{2,}$')
+                            && request.resource.data.keys().hasOnly(['slug','updatedAt'])
+                            && request.resource.data.slug is string
+                            && request.resource.data.slug.size() >= 3 && request.resource.data.slug.size() <= 40;
       allow delete: if isAdmin();
     }
 
-    match /demoClicks/{id} {
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow read, update, delete: if isAdmin();
+    // ---------- site + plan config: public read, admin-only write ----------
+    match /config/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
-    // Contact form messages (sirf login user bhej sakta hai)
-    match /enquiries/{id} {
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'mobile', 'email', 'message', 'createdAt'])
-        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
-        && request.resource.data.mobile is string && request.resource.data.mobile.matches('^[6-9][0-9]{9}$')
-        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 1000;
-      allow read, update, delete: if isAdmin();
+    // ---------- audit log: append-only, admin only ----------
+    match /auditLogs/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.adminUid == request.auth.uid;
+      allow update, delete: if false;
     }
 
-    // Login ke bina bhi visit ginti: har session ka ek record
-    match /visits/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['vid', 'createdAt'])
-        && request.resource.data.vid is string
-        && request.resource.data.vid.size() <= 64;
-      allow read, update, delete: if isAdmin();
+    // ---------- page requests (owner -> admin) ----------
+    function validRequest() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name','slug','category','owner','mobile','whatsapp','address','description','note','email','status','createdAt'])
+        && d.status == 'pending'
+        && d.createdAt == request.time
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
+        && d.slug is string && d.slug.matches('^[a-z0-9-]{3,40}$') && !reservedSlug(d.slug)
+        && d.owner is string && d.owner.size() >= 1 && d.owner.size() <= 60
+        && d.mobile is string && d.mobile.size() >= 10 && d.mobile.size() <= 15
+        && d.whatsapp is string && d.whatsapp.size() <= 15
+        && d.category is string && d.category.size() <= 40
+        && d.address is string && d.address.size() <= 200
+        && d.description is string && d.description.size() <= 300
+        && d.note is string && d.note.size() <= 300
+        && d.email is string && d.email.size() <= 120;
+    }
+    match /pageRequests/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if verified() && request.auth.uid == uid && validRequest();
+      // Owner may edit while pending, or resubmit after a rejection (never after approval)
+      allow update: if verified() && request.auth.uid == uid
+                    && resource.data.status in ['pending', 'rejected']
+                    && validRequest();
+      allow update, delete: if isAdmin();
     }
 
-    // Har device ka ek record (unique visitors)
-    match /visitors/{vid} {
-      allow create: if vid.size() <= 64 && request.resource.data.keys().hasOnly(['createdAt']);
-      allow read, update, delete: if isAdmin();
+    // ---------- customer orders ----------
+    match /businesses/{slug}/orders/{oid} {
+      // Delivery radius (Diamond plan): when the shop has a radius, the order must carry the
+      // customer's lat/lng and be inside it. Flat-earth distance, accurate to well under 1% at shop-range distances.
+      function inZone(s) {
+        let b = biz(s);
+        let d = request.resource.data;
+        let km = b.get('dkm', 0);
+        let on = km > 0 && plans()[b.plan].get('delivery', false) == true;
+        let x = b.get('dlat', 0) * 0.0174533;
+        let c = 1 - (x * x) / 2 + (x * x * x * x) / 24 - (x * x * x * x * x * x) / 720;
+        let dy = (d.get('lat', 999) - b.get('dlat', 0)) * 110.574;
+        let dx = (d.get('lng', 999) - b.get('dlng', 0)) * 111.32 * c;
+        return !on || (d.get('lat', 999) >= -90 && d.get('lat', 999) <= 90
+                       && d.get('lng', 999) >= -180 && d.get('lng', 999) <= 180
+                       && (dx * dx + dy * dy) <= (km * km));
+      }
+      allow create: if biz(slug).status == 'active'
+                    && plans()[biz(slug).plan].orders == true
+                    && request.resource.data.keys().hasOnly(['items','total','pay','lat','lng','name','phone','address','note','status','createdAt'])
+                    && inZone(slug)
+                    && (!request.resource.data.keys().hasAny(['lat','lng']) || (request.resource.data.lat is number && request.resource.data.lng is number))
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.get('pay', 'cod') in ['cod', 'upi']
+                    && (request.resource.data.get('pay', 'cod') != 'upi' || (plans()[biz(slug).plan].upi == true && biz(slug).get('upi', '') != ''))
+                    && request.resource.data.createdAt == request.time
+                    && request.resource.data.items is list
+                    && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 20
+                    && request.resource.data.total is number
+                    && request.resource.data.total >= 0 && request.resource.data.total <= 500000
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.matches('^[0-9]{10,15}$')
+                    && request.resource.data.address is string
+                    && request.resource.data.address.size() >= 1 && request.resource.data.address.size() <= 200
+                    && request.resource.data.note is string
+                    && request.resource.data.note.size() <= 100;
+      // Order documents contain customer name, phone, address and location. Never expose them publicly.
+      // Customer-side live tracking must use a separate sanitized tracking document/token service.
+      allow get, list: if request.auth != null && (biz(slug).ownerUid == request.auth.uid || isAdmin());
+      // Owner can only move the status along and set an ETA
+      allow update: if request.auth != null && biz(slug).ownerUid == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','eta'])
+                    && request.resource.data.status in ['new','accepted','out','delivered','cancelled']
+                    && request.resource.data.get('eta','') is string
+                    && request.resource.data.get('eta','').size() <= 60;
+      allow delete: if false;
+    }
+    // a booking that is being created in this same write
+    function newBooking(slug, id) {
+      let p = /databases/$(database)/documents/businesses/$(slug)/bookings/$(id);
+      return !exists(p) && existsAfter(p);
+    }
+    // ---------- clinic team (doctor / staff logins) ----------
+    function teamPath(slug) { return /databases/$(database)/documents/businesses/$(slug)/team/$(request.auth.token.email.lower()); }
+    function isMember(slug) { return verified() && exists(teamPath(slug)) && biz(slug).status == 'active' && bookingOK(slug); }
+    function isDoctor(slug) { return isMember(slug) && get(teamPath(slug)).data.role == 'doctor'; }
+    function isOwner(slug) { return request.auth != null && biz(slug).ownerUid == request.auth.uid; }
+    match /businesses/{slug}/team/{email} {
+      allow get: if isOwner(slug) || isAdmin() || isDoctor(slug) || (verified() && request.auth.token.email.lower() == email);
+      allow list: if isOwner(slug) || isAdmin() || isDoctor(slug);
+      allow create, update: if request.resource.data.keys().hasOnly(['role'])
+        && (isOwner(slug) || isAdmin() ? request.resource.data.role in ['doctor','staff']
+            : isDoctor(slug) && request.resource.data.role == 'staff' && (resource == null || resource.data.role == 'staff'));
+      allow delete: if isOwner(slug) || isAdmin() || (isDoctor(slug) && resource.data.role == 'staff');
+    }
+
+    // ---------- appointment bookings (Salon plan) ----------
+    // Slots: one tiny public document per occupied time step (id = date_HHMM). It holds NO customer data.
+    // A slot can only be created, never updated, so two customers can never take the same slot:
+    // the second batch fails as a whole. Bookings hold customer details and are private to the owner and admin.
+    match /businesses/{slug}/slots/{sid} {
+      allow read: if true;
+      allow create: if biz(slug).status == 'active'
+                    && bookingOK(slug)
+                    && sid.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}(_[a-z0-9]{1,12})?$')
+                    && request.resource.data.keys().hasOnly(['date','time','bid'])
+                    && request.resource.data.bid is string && newBooking(slug, request.resource.data.bid)
+                    && getAfter(/databases/$(database)/documents/businesses/$(slug)/bookings/$(request.resource.data.bid)).data.sids.hasAny([sid])
+                    && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.time is string && request.resource.data.time.matches('^[0-9]{2}:[0-9]{2}$');
+      allow update: if false;
+      allow delete: if request.auth != null && (biz(slug).ownerUid == request.auth.uid || isAdmin());
+    }
+    // Token counters (one per day and doctor/staff). Public read so customers see "now serving".
+    // Anyone may only add exactly +1 (a booking takes a token); only the owner may move 'now'.
+    match /businesses/{slug}/tokens/{cid} {
+      allow read: if true;
+      allow create: if biz(slug).status == 'active' && tokOK(slug)
+                    && cid.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}(_[a-z0-9]{1,12})?$')
+                    && request.resource.data.keys().hasOnly(['n','now','date','last'])
+                    && newBooking(slug, request.resource.data.last)
+                    && request.resource.data.n == 1 && request.resource.data.now == 0
+                    && request.resource.data.date is string && cid[0:10] == request.resource.data.date;
+      allow update: if tokOK(slug) && (
+                      (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n','last']) && request.resource.data.n == resource.data.n + 1
+                        && newBooking(slug, request.resource.data.last))
+                      || ((isOwner(slug) || isMember(slug))
+                          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['now'])
+                          && request.resource.data.now is int && request.resource.data.now >= 0));
+      allow delete: if false;
+    }
+    // ---------- Patient / client records (Diamond + Slot/Token switch). Private to the owner and admin. ----------
+    match /businesses/{slug}/clients/{cid} {
+      function ownerOn() { return request.auth != null && biz(slug).ownerUid == request.auth.uid && tokOK(slug); }
+      function validClient() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name','phone','address','note','last'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 60
+          && d.phone is string && d.phone == cid && d.phone.matches('^[0-9]{10,15}$')
+          && d.get('address','') is string && d.get('address','').size() <= 150
+          && d.get('note','') is string && d.get('note','').size() <= 200
+          && d.get('last','') is string && d.get('last','').size() <= 10;
+      }
+      allow read: if isAdmin() || ownerOn();
+      allow create, update: if ownerOn() && validClient();
+      allow delete: if ownerOn();
+      match /visits/{vid} {
+        function validVisit() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['date','bp','pulse','temp','weight','med','note','createdAt'])
+            && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+            && d.get('bp','') is string && d.get('bp','').size() <= 15
+            && d.get('pulse','') is string && d.get('pulse','').size() <= 10
+            && d.get('temp','') is string && d.get('temp','').size() <= 8
+            && d.get('weight','') is string && d.get('weight','').size() <= 8
+            && d.get('med','') is string && d.get('med','').size() <= 300
+            && d.get('note','') is string && d.get('note','').size() <= 300;
+        }
+        allow read: if isAdmin() || ownerOn();
+        allow create: if ownerOn() && validVisit() && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if ownerOn();
+      }
+    }
+    match /businesses/{slug}/bookings/{bid} {
+      allow create: if biz(slug).status == 'active'
+                    && bookingOK(slug)
+                    && request.resource.data.keys().hasOnly(['svc','total','mins','date','time','sid','sids','prov','name','phone','note','status','token','createdAt'])
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.createdAt == request.time
+                    && request.resource.data.svc is list
+                    && request.resource.data.svc.size() > 0 && request.resource.data.svc.size() <= 10
+                    && request.resource.data.total is number
+                    && request.resource.data.total >= 0 && request.resource.data.total <= 200000
+                    && request.resource.data.mins is number
+                    && request.resource.data.mins >= 5 && request.resource.data.mins <= 600
+                    && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.time is string && request.resource.data.time.matches('^[0-9]{2}:[0-9]{2}$')
+                    && request.resource.data.sid is string && request.resource.data.sid.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}(_[a-z0-9]{1,12})?$')
+                    && request.resource.data.sids is list && request.resource.data.sids.size() >= 1 && request.resource.data.sids.size() <= 48
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.matches('^[0-9]{10,15}$')
+                    && request.resource.data.note is string
+                    && request.resource.data.note.size() <= 100
+                    && request.resource.data.get('prov', '') is string && request.resource.data.get('prov', '').size() <= 30
+                    && (!('token' in request.resource.data) || (tokOK(slug) && request.resource.data.token is int
+                         && request.resource.data.token == getAfter(/databases/$(database)/documents/businesses/$(slug)/tokens/$(request.resource.data.sid[0:10] + request.resource.data.sid[15:])).data.n))
+                    && !exists(/databases/$(database)/documents/businesses/$(slug)/slots/$(request.resource.data.sid))
+                    && existsAfter(/databases/$(database)/documents/businesses/$(slug)/slots/$(request.resource.data.sid));
+      allow get, list: if request.auth != null && (biz(slug).ownerUid == request.auth.uid || isAdmin() || isMember(slug));
+      allow update: if (isOwner(slug)
+                        || (isDoctor(slug) && request.resource.data.status in ['done','noshow','cancelled'])
+                        || (isMember(slug) && !isDoctor(slug) && request.resource.data.status in ['confirmed','noshow','cancelled']))
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                    && request.resource.data.status in ['new','confirmed','done','cancelled','noshow'];
+      allow delete: if false;
+    }
+    match /{path=**}/bookings/{bid} {
+      allow read: if isAdmin();
+    }
+
+    // Admin: all orders (collection group)
+    match /{path=**}/orders/{oid} {
+      allow read: if isAdmin();
+    }
+
+    // ---------- business pages ----------
+    match /businesses/{slug} {
+      function P() { return plans()[resource.data.plan]; }
+
+      // Everything an owner may save. ownerUid/status/plan/expiresAt/visits/createdAt are listed
+      // only so unchanged values pass; the update rule below blocks any change to them.
+      function ownerEdit() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name','category','owner','mobile','whatsapp','address','open','close','maps','description','logo','banner','upi','dlat','dlng','dkm','links','products','qrUrl','menuImg','gplace','reviews','svc','bstep','boff','ownerUid','status','plan','expiresAt','visits','nfcVisits','qrVisits','tokenOn','createdAt'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
+          && d.get('category','').size() <= 40
+          && d.get('owner','').size() <= 60
+          && d.get('mobile','').size() <= 20
+          && d.get('whatsapp','').size() <= 20
+          && d.get('address','').size() <= 200
+          && d.get('open','').size() <= 5 && d.get('close','').size() <= 5
+          && d.get('maps','').size() <= 500
+          && d.get('description','').size() <= 300
+          && d.get('upi','').size() <= 60
+          && d.get('gplace','') is string && d.get('gplace','').size() <= 300
+          && d.get('reviews', []) is list && d.get('reviews', []).size() <= 10
+          && d.get('qrUrl','') is string && d.get('qrUrl','').size() <= 500
+          && (d.get('qrUrl','') == '' || d.get('qrUrl','').matches('^https://[^ ]+$'))
+          && d.get('dkm', 0) is number && d.get('dkm', 0) >= 0 && d.get('dkm', 0) <= 100
+          && d.get('dlat', 0) is number && d.get('dlat', 0) >= -90 && d.get('dlat', 0) <= 90
+          && d.get('dlng', 0) is number && d.get('dlng', 0) >= -180 && d.get('dlng', 0) <= 180
+          && (d.get('dkm', 0) == 0 || d.keys().hasAll(['dlat','dlng']))
+          && d.get('logo','').size() <= 700000 && d.get('banner','').size() <= 700000
+          && d.get('svc', []) is list && d.get('svc', []).size() <= 40
+          && d.get('bstep', 30) is number && d.get('bstep', 30) >= 10 && d.get('bstep', 30) <= 120
+          && d.get('boff', -1) is number && d.get('boff', -1) >= -1 && d.get('boff', -1) <= 6
+          && d.links is list && d.products is list;
+      }
+      // Anonymous visitors may only add exactly +1 to the visit counters
+      function visitOnly() {
+        let a = request.resource.data.diff(resource.data).affectedKeys();
+        let d = request.resource.data;
+        return a.hasOnly(['visits','nfcVisits','qrVisits'])
+          && d.visits == resource.data.get('visits', 0) + 1
+          && (!a.hasAny(['nfcVisits']) || d.nfcVisits == resource.data.get('nfcVisits', 0) + 1)
+          && (!a.hasAny(['qrVisits']) || d.qrVisits == resource.data.get('qrVisits', 0) + 1);
+      }
+
+      // Public page = read one document by its URL. "resource == null" lets signed-in
+      // users check whether a URL is free.
+      allow get: if resource == null
+                 || resource.data.status == 'active'
+                 || (request.auth != null && resource.data.ownerUid == request.auth.uid)
+                 || isAdmin();
+      // Listing is private: nobody can download the whole business directory.
+      allow list: if (request.auth != null && resource.data.ownerUid == request.auth.uid)
+                  || isAdmin();
+
+      // Pages are created only by an admin (when a page request is approved)
+      allow create: if isAdmin()
+                    && slug.matches('^[a-z0-9-]{3,40}$') && !reservedSlug(slug)
+                    && request.resource.data.name is string
+                    && request.resource.data.ownerUid is string
+                    && request.resource.data.plan is string;
+
+      // Owner edits: plan limits come from config/plans; owner can never touch plan, status, expiry or counters
+      allow update: if verified() && resource.data.ownerUid == request.auth.uid
+                    && ownerEdit()
+                    && !request.resource.data.diff(resource.data).affectedKeys()
+                         .hasAny(['ownerUid','status','plan','expiresAt','visits','nfcVisits','qrVisits','qrUrl','menuImg','tokenOn','createdAt'])
+                    && request.resource.data.links.size() <= P().links
+                    && request.resource.data.products.size() <= P().products
+                    && (P().upi == true || request.resource.data.get('upi','') == '')
+                    && (P().get('delivery', false) == true || request.resource.data.get('dkm', 0) == 0)
+                    && (P().get('dynamicQr', true) == true || request.resource.data.get('qrUrl', '') == '')
+                    && (P().get('booking', false) == true || (P().get('token', false) == true && resource.data.get('tokenOn', false) == true) || request.resource.data.get('svc', []).size() == 0);
+
+      allow update: if visitOnly();
+      // Take-over by the e-mail the admin linked to this shop
+      allow update: if linkedTo(slug)
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ownerUid'])
+                    && request.resource.data.ownerUid == request.auth.uid;
+      // Admin can edit everything. ownerUid may only be left as is or set back to the admin (this removes the old owner)
+      allow update: if isAdmin() && (request.resource.data.ownerUid == resource.data.ownerUid || request.resource.data.ownerUid == request.auth.uid);
+      allow delete: if isAdmin();
     }
   }
 }
