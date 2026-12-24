@@ -159,6 +159,15 @@ service cloud.firestore {
       allow delete: if isOwner(slug) || isAdmin() || (isDoctor(slug) && resource.data.role == 'staff');
     }
 
+    // ---------- manual / imported report entries ----------
+    match /businesses/{slug}/records/{rid} {
+      allow read, delete: if isOwner(slug) || isAdmin() || isDoctor(slug);
+      allow create, update: if (isOwner(slug) || isAdmin() || isDoctor(slug))
+        && request.resource.data.keys().hasOnly(['kind','date','time','name','phone','what','total','pay','status'])
+        && request.resource.data.date is string && request.resource.data.name is string
+        && request.resource.data.total is number && request.resource.data.total >= 0;
+    }
+
     // ---------- appointment bookings (Salon plan) ----------
     // Slots: one tiny public document per occupied time step (id = date_HHMM). It holds NO customer data.
     // A slot can only be created, never updated, so two customers can never take the same slot:

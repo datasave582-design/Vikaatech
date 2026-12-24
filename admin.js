@@ -173,6 +173,7 @@ function edit(id){
     ${FIELDS.map(([k,l,t])=>`<label>${l}</label><input data-f="${k}" type="${t||"text"}" value="${esc(b[k])}">`).join("")}
     <label>Description</label><textarea data-f="description" rows="3">${esc(b.description)}</textarea></div>
     <div class="card"><h2>Owner login (doctor / shop owner)</h2>
+    <p><a class="btn light sm" href="/reports.html?shop=${esc(b.id)}">Reports of this business</a></p>
     <p class="small">Type the email the owner will log in with (a Gmail works best). When they log in with it at <b>${esc(location.origin)}/app.html</b>, this shop opens for them automatically. Saving a new email moves the shop to that login, and the previous owner loses access.</p>
     <label>Owner email</label><input id="aoe" type="email" inputmode="email" maxlength="120" autocomplete="off" placeholder="doctor@gmail.com" value="${esc(b._oe||"")}">
     <p class="small" id="aos">${b._oe0===undefined?"Checking…":(b._oe0?(b.ownerUid&&b.ownerUid!==me.uid?"Linked. The owner is connected.":"Linked. Waiting for the owner to log in with this email."):(b.ownerUid&&b.ownerUid!==me.uid?"Shop already has an owner login (from a page request). Add an email here only to move it.":"No owner email linked yet."))}</p></div>
